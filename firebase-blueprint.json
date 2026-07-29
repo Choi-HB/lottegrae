@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "SavedCombination": {
+      "title": "Saved Combination",
+      "description": "A saved lottery number combination",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "numbers": { "type": "array", "items": { "type": "number" }, "maxLength": 6, "minLength": 6 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "numbers", "createdAt"]
+    },
+    "LottoDraw": {
+      "title": "Lotto Draw",
+      "description": "Winning numbers for a specific draw",
+      "type": "object",
+      "properties": {
+        "drwNo": { "type": "number" },
+        "numbers": { "type": "array", "items": { "type": "number" }, "maxLength": 6, "minLength": 6 },
+        "bonusNo": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["drwNo", "numbers"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/savedCombinations/{combinationId}": {
+      "schema": { "$ref": "#/entities/SavedCombination" },
+      "description": "Combinations saved by the user"
+    },
+    "/lottoDraws/{drwNo}": {
+      "schema": { "$ref": "#/entities/LottoDraw" },
+      "description": "Historical lotto draws"
+    }
+  }
+}

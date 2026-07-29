@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    
+    match /users/{userId}/savedCombinations/{combinationId} {
+      function isValidCombination(data) {
+        return data.keys().hasAll(['userId', 'numbers', 'createdAt']) &&
+               data.keys().size() == 3 &&
+               data.userId == request.auth.uid &&
+               data.userId == userId &&
+               data.numbers is list && data.numbers.size() == 6 &&
+               data.numbers[0] is number &&
+               data.createdAt is timestamp;
+      }
+      
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && isValidId(userId) && isValidId(combinationId) && request.auth.uid == userId && isValidCombination(request.resource.data) && request.resource.data.createdAt == request.time;
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+    
+    match /lottoDraws/{drwNo} {
+      function isValidLottoDraw(data) {
+        return data.keys().hasAll(['drwNo', 'numbers']) &&
+               data.drwNo is number &&
+               data.numbers is list && data.numbers.size() == 6 &&
+               data.numbers[0] is number;
+      }
+      
+      allow read: if true;
+      allow create, update: if isValidId(drwNo) && isValidLottoDraw(request.resource.data);
+    }
+  }
+}

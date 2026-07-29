@@ -1,0 +1,6 @@
+{
+  "name": "로또그래",
+  "description": "고정수, 제외수 설정 및 패턴 분석을 통한 무료 로또 번호 추출 웹사이트",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

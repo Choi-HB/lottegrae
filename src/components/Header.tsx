@@ -31,7 +31,10 @@ export default function Header() {
   const handleLogin = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
+      await signInWithPopup(auth, provider).catch(error => {
+        console.error("Login failed:", error);
+        alert(`로그인 실패: ${error.message}\n(파이어베이스 콘솔에서 현재 도메인을 '승인된 도메인(Authorized domains)'에 추가해야 할 수 있습니다.)`);
+      });
     } catch (error) {
       console.error(error);
     }

@@ -5,11 +5,13 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { Menu, X, User as UserIcon, LogOut, Sun, Moon, Dices, BarChart3, Save } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
+import { useToast } from '../hooks/useToast';
 
 export default function Header() {
   const { user } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const { showToast } = useToast();
 
   useEffect(() => {
     if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -33,7 +35,7 @@ export default function Header() {
     try {
       await signInWithPopup(auth, provider).catch(error => {
         console.error("Login failed:", error);
-        alert(`로그인 실패: ${error.message}\n(파이어베이스 콘솔에서 현재 도메인을 '승인된 도메인(Authorized domains)'에 추가해야 할 수 있습니다.)`);
+        showToast(`로그인 실패: ${error.message}`, 'error');
       });
     } catch (error) {
       console.error(error);

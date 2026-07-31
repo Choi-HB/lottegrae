@@ -10,11 +10,13 @@ import Home from './pages/Home';
 import MyNumbers from './pages/MyNumbers';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
+import Toast from './components/Toast';
 
 export default function App() {
   return (
     <Router>
       <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200 font-sans">
+        <Toast />
         <Header />
         <main className="flex-1 flex flex-col">
           <Routes>

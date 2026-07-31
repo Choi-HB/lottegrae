@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { db, handleFirestoreError, OperationType } from '../firebase';
-import { collection, doc, setDoc } from 'firebase/firestore';
+import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import AdBanner from '../components/AdBanner';
 import RecommendedSites from '../components/RecommendedSites';
+import { useToast } from '../hooks/useToast';
 
 type PatternType = 'random' | 'even_odd' | 'sum_range' | 'consecutive';
 
@@ -18,6 +19,7 @@ export default function Home() {
   const [generatedCount, setGeneratedCount] = useState(5);
   const [results, setResults] = useState<number[][]>([]);
   const [isSaving, setIsSaving] = useState(false);
+  const { showToast } = useToast();
 
   const toggleNumber = (num: number, type: 'include' | 'exclude') => {
     if (type === 'include') {
@@ -26,7 +28,7 @@ export default function Home() {
         setIncluded(prev => prev.filter(n => n !== num));
       } else {
         if (included.length >= 5) {
-          alert('고정수는 최대 5개까지만 선택 가능합니다.');
+          showToast('고정수는 최대 5개까지만 선택 가능합니다.', 'error');
           return;
         }
         setIncluded(prev => [...prev, num]);
@@ -37,7 +39,7 @@ export default function Home() {
         setExcluded(prev => prev.filter(n => n !== num));
       } else {
         if (excluded.length >= 39) {
-          alert('제외수가 너무 많습니다. (최대 39개)');
+          showToast('제외수가 너무 많습니다. (최대 39개)', 'error');
           return;
         }
         setExcluded(prev => [...prev, num]);
@@ -86,7 +88,7 @@ export default function Home() {
 
   const saveCombination = async (numbers: number[]) => {
     if (!user) {
-      alert('로그인 후 이용 가능합니다.');
+      showToast('로그인 후 이용 가능합니다.', 'info');
       return;
     }
     setIsSaving(true);
@@ -97,12 +99,12 @@ export default function Home() {
       await setDoc(docRef, {
         userId: user.uid,
         numbers,
-        createdAt: Date.now()
+        createdAt: serverTimestamp()
       });
-      alert('저장되었습니다.');
+      showToast('저장완료', 'success');
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, `users/${user.uid}/savedCombinations`);
-      alert('저장에 실패했습니다.');
+      showToast('저장에 실패했습니다.', 'error');
     } finally {
       setIsSaving(false);
     }

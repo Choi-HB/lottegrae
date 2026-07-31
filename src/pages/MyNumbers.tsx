@@ -6,17 +6,19 @@ import { Trash2, Loader2, Save } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { format } from 'date-fns';
 import AdBanner from '../components/AdBanner';
+import { useToast } from '../hooks/useToast';
 
 interface SavedCombination {
   id: string;
   numbers: number[];
-  createdAt: number;
+  createdAt: any; // Firebase Timestamp
 }
 
 export default function MyNumbers() {
   const { user, loading } = useAuth();
   const [combinations, setCombinations] = useState<SavedCombination[]>([]);
   const [isFetching, setIsFetching] = useState(true);
+  const { showToast } = useToast();
 
   useEffect(() => {
     if (!user) {
@@ -45,14 +47,14 @@ export default function MyNumbers() {
 
   const handleDelete = async (id: string) => {
     if (!user) return;
-    if (!window.confirm('정말 삭제하시겠습니까?')) return;
     
     try {
       await deleteDoc(doc(db, `users/${user.uid}/savedCombinations`, id));
       setCombinations(prev => prev.filter(c => c.id !== id));
+      showToast('삭제되었습니다.', 'success');
     } catch (error) {
       handleFirestoreError(error, OperationType.DELETE, `users/${user.uid}/savedCombinations/${id}`);
-      alert('삭제에 실패했습니다.');
+      showToast('삭제에 실패했습니다.', 'error');
     }
   };
 
@@ -102,7 +104,7 @@ export default function MyNumbers() {
             <div key={comb.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-xl">
               <div className="mb-4 sm:mb-0 w-full">
                 <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-                  {format(comb.createdAt, 'yyyy년 MM월 dd일 HH:mm')}
+                  {format(comb.createdAt?.toDate ? comb.createdAt.toDate() : (comb.createdAt || Date.now()), 'yyyy년 MM월 dd일 HH:mm')}
                 </div>
                 <div className="flex gap-2">
                   {comb.numbers.map((num, i) => (

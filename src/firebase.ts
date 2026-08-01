@@ -1,10 +1,19 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAI4RpgU6sQG83SsTZsn6WS19y8oibjohA",
+  authDomain: "lotto-number-generator-3cf5d.firebaseapp.com",
+  projectId: "lotto-number-generator-3cf5d",
+  storageBucket: "lotto-number-generator-3cf5d.firebasestorage.app",
+  messagingSenderId: "688375744377",
+  appId: "1:688375744377:web:d2e180c0ec05345352d1a8",
+  measurementId: "G-0H6HE9WB8S"
+};
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app);
 export const auth = getAuth();
 
 async function testConnection() {

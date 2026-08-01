@@ -19,9 +19,7 @@ service cloud.firestore {
                data.createdAt is timestamp;
       }
       
-      allow read: if isSignedIn() && request.auth.uid == userId;
-      allow create: if isSignedIn() && isValidId(userId) && isValidId(combinationId) && request.auth.uid == userId && isValidCombination(request.resource.data) && request.resource.data.createdAt == request.time;
-      allow delete: if isSignedIn() && request.auth.uid == userId;
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
     
     match /lottoDraws/{drwNo} {

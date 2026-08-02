@@ -30,33 +30,39 @@ export default function LottoAnimationModal({ isOpen, onClose, combinations }: L
   }, [isOpen]);
 
   useEffect(() => {
-    if (stage === 'drawing' && combinations.length > 0) {
-      let comboIdx = 0;
-      let ballIdx = 0;
-      
-      const drawInterval = setInterval(() => {
-        if (comboIdx < combinations.length) {
-          if (ballIdx < 6) {
-            const currentBall = combinations[comboIdx][ballIdx];
-            setCurrentDrawnBalls(prev => [...prev, currentBall]);
-            ballIdx++;
-          } else {
-            setDrawnCombinations(prev => [...prev, combinations[comboIdx]]);
-            setCurrentDrawnBalls([]);
-            comboIdx++;
-            ballIdx = 0;
-          }
-        } else {
-          clearInterval(drawInterval);
-          setTimeout(() => {
-            setStage('done');
-          }, 1000);
+    let isActive = true;
+
+    const runAnimation = async () => {
+      if (stage !== 'drawing' || combinations.length === 0) return;
+
+      for (let cIdx = 0; cIdx < combinations.length; cIdx++) {
+        const combo = combinations[cIdx];
+        
+        for (let bIdx = 0; bIdx < 6; bIdx++) {
+          if (!isActive) return;
+          const ball = combo[bIdx];
+          setCurrentDrawnBalls(prev => [...prev, ball]);
+          await new Promise(resolve => setTimeout(resolve, 300));
         }
-      }, 300); // Draw every 300ms
+        
+        if (!isActive) return;
+        setDrawnCombinations(prev => [...prev, combo]);
+        setCurrentDrawnBalls([]);
+      }
       
-      return () => clearInterval(drawInterval);
-    }
-  }, [stage, combinations, onClose]);
+      if (!isActive) return;
+      await new Promise(resolve => setTimeout(resolve, 500));
+      if (isActive) {
+        setStage('done');
+      }
+    };
+
+    runAnimation();
+
+    return () => {
+      isActive = false;
+    };
+  }, [stage, combinations]);
 
   // Generate some dummy balls for the mixing animation
   const [mixingBalls] = useState(() => Array.from({ length: 15 }, (_, i) => ({
@@ -118,7 +124,7 @@ export default function LottoAnimationModal({ isOpen, onClose, combinations }: L
           </div>
 
           {/* Drawn Balls */}
-          <div className="flex flex-col gap-3 items-center w-full max-h-48 overflow-y-auto mt-2 px-2">
+          <div className="flex flex-col gap-3 items-center w-full mt-2 px-2">
             {drawnCombinations.map((combo, cIdx) => (
               <motion.div
                 key={`combo-${cIdx}`}

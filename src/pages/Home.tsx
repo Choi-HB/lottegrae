@@ -289,7 +289,7 @@ export default function Home() {
         </p>
         <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6 mb-2">3. 번호 저장 기능</h3>
         <p>
-          생성된 번호 조합은 구글 로그인을 통해 안전하게 클라우드에 저장하고 '내 번호 저장' 메뉴에서 언제든 관리할 수 있습니다. 로또그래를 통해 현명한 조합을 시작하세요.
+          생성된 번호 조합은 구글 로그인을 통해 안전하게 클라우드에 저장하고 '저장된 번호' 메뉴에서 언제든 관리할 수 있습니다. 로또그래를 통해 현명한 조합을 시작하세요.
         </p>
         <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
           <p className="text-xs text-gray-500 dark:text-gray-500">

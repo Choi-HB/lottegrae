@@ -48,7 +48,7 @@ export default function Header() {
 
   const navLinks = [
     { to: '/', label: '번호 생성', icon: <Dices className="w-5 h-5 mr-2" /> },
-    { to: '/my-numbers', label: '내 번호 저장', icon: <Save className="w-5 h-5 mr-2" /> },
+    { to: '/my-numbers', label: '저장된 번호', icon: <Save className="w-5 h-5 mr-2" /> },
   ];
 
   return (

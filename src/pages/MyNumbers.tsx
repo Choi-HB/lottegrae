@@ -107,7 +107,7 @@ export default function MyNumbers() {
                   {format(comb.createdAt?.toDate ? comb.createdAt.toDate() : (comb.createdAt || Date.now()), 'yyyy년 MM월 dd일 HH:mm')}
                 </div>
                 <div className="flex gap-2">
-                  {comb.numbers.map((num, i) => (
+                  {(comb.numbers || []).map((num, i) => (
                     <div
                       key={i}
                       className={cn(

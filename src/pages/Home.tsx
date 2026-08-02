@@ -3,7 +3,8 @@ import { useAuth } from '../hooks/useAuth';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2 } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn, getNumberColor } from '../lib/utils';
+import LottoAnimationModal from '../components/LottoAnimationModal';
 import AdBanner from '../components/AdBanner';
 import RecommendedSites from '../components/RecommendedSites';
 import { useToast } from '../hooks/useToast';
@@ -19,6 +20,8 @@ export default function Home() {
   const [generatedCount, setGeneratedCount] = useState(5);
   const [results, setResults] = useState<number[][]>([]);
   const [isSaving, setIsSaving] = useState(false);
+  const [isAnimationOpen, setIsAnimationOpen] = useState(false);
+  const [pendingResults, setPendingResults] = useState<number[][]>([]);
   const { showToast } = useToast();
 
   const toggleNumber = (num: number, type: 'include' | 'exclude') => {
@@ -48,8 +51,15 @@ export default function Home() {
   };
 
   const generateLotto = () => {
-    const newResults: number[][] = [];
     const pool = Array.from({ length: 45 }, (_, i) => i + 1).filter(n => !excluded.includes(n) && !included.includes(n));
+    const needed = 6 - included.length;
+    
+    if (pool.length < needed) {
+      showToast('생성 가능한 번호가 부족합니다. 제외수를 줄이거나 고정수를 추가해주세요.', 'error');
+      return;
+    }
+
+    const newResults: number[][] = [];
     
     for (let j = 0; j < generatedCount; j++) {
       let attempts = 0;
@@ -83,7 +93,13 @@ export default function Home() {
       }
       newResults.push(candidate);
     }
-    setResults(newResults);
+    setPendingResults(newResults);
+    setIsAnimationOpen(true);
+  };
+
+  const handleAnimationClose = () => {
+    setIsAnimationOpen(false);
+    setResults(pendingResults);
   };
 
   const saveCombination = async (numbers: number[]) => {
@@ -108,14 +124,6 @@ export default function Home() {
     } finally {
       setIsSaving(false);
     }
-  };
-
-  const getNumberColor = (num: number) => {
-    if (num <= 10) return 'bg-yellow-500 text-white';
-    if (num <= 20) return 'bg-blue-500 text-white';
-    if (num <= 30) return 'bg-red-500 text-white';
-    if (num <= 40) return 'bg-gray-500 text-white';
-    return 'bg-green-500 text-white';
   };
 
   const resetSelection = () => {
@@ -239,7 +247,7 @@ export default function Home() {
             {results.map((comb, idx) => (
               <div key={idx} className="flex flex-col sm:flex-row items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800">
                 <div className="flex gap-2 mb-3 sm:mb-0">
-                  {comb.map((num, i) => (
+                  {(comb || []).map((num, i) => (
                     <div
                       key={i}
                       className={cn(
@@ -293,6 +301,12 @@ export default function Home() {
       <AdBanner />
 
       <RecommendedSites />
+      
+      <LottoAnimationModal 
+        isOpen={isAnimationOpen} 
+        onClose={handleAnimationClose} 
+        combinations={pendingResults} 
+      />
     </div>
   );
 }

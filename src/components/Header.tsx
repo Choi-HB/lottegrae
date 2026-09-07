@@ -6,6 +6,7 @@ import { Menu, X, User as UserIcon, LogOut, Sun, Moon, Dices, BarChart3, Save } 
 import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
 import { useToast } from '../hooks/useToast';
+import logoImage from '../assets/images/logo.jpg';
 
 export default function Header() {
   const { user } = useAuth();
@@ -54,8 +55,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-gray-200 dark:border-gray-800 transition-colors">
       <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 font-bold text-xl text-blue-600 dark:text-blue-400">
-          <Dices className="w-7 h-7" />
+        <Link to="/" className="flex items-center gap-2 font-bold text-xl text-green-800 dark:text-green-500">
+          <img src={logoImage} alt="로또그래 로고" className="w-8 h-8 rounded-lg object-cover shadow-sm" />
           <span>로또그래</span>
         </Link>
 

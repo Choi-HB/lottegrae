@@ -190,7 +190,7 @@ export default function Home() {
                   className={cn(
                     "w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all shadow-sm border",
                     excluded.includes(num)
-                      ? "bg-red-100 dark:bg-red-900/50 border-red-500 text-red-600 dark:text-red-400 scale-110"
+                      ? getNumberColor(num) + " border-transparent scale-110 opacity-80"
                       : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
                   )}
                 >
@@ -273,27 +273,79 @@ export default function Home() {
         </div>
       )}
 
-      {/* SEO 및 구글 애드센스 승인을 위한 텍스트 콘텐츠 (사이트 설명) */}
-      <section className="mt-4 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 text-gray-600 dark:text-gray-400 space-y-4 text-sm sm:text-base">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">로또그래 - 무료 로또 번호 생성기 활용 가이드</h2>
-        <p>
-          <strong>로또그래</strong>는 단순한 랜덤 번호 추출을 넘어, 사용자가 직접 참여하여 최적의 조합을 만들 수 있는 <strong>무료 로또 번호 자동 생성기</strong>입니다. 다양한 패턴 알고리즘을 통해 번호를 제안합니다.
-        </p>
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6 mb-2">1. 고정수 및 제외수 설정의 중요성</h3>
-        <p>
-          이번 주에 꼭 나올 것 같은 번호가 있다면 <strong>고정수</strong>로 최대 5개까지 지정해 보세요. 반대로 확실하게 나오지 않을 것 같은 번호는 <strong>제외수</strong>로 설정하여 생성 범위에서 완전 배제할 수 있습니다. 이를 통해 불필요한 조합 비용을 줄이고 원하는 번호 위주로 결과를 얻을 수 있어 매우 효과적입니다.
-        </p>
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6 mb-2">2. 맞춤형 패턴 분석 필터</h3>
-        <p>
-          로또 당첨 번호에는 종종 일정한 패턴이 나타납니다. 로또그래에서는 <strong>홀짝 균형(2:4 ~ 4:2 비율)</strong>, <strong>합계 구간(100~170)</strong>, <strong>연속 번호 포함</strong> 등 주요 패턴을 필터로 제공하여 더욱 정교한 번호 추출을 돕습니다.
-        </p>
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6 mb-2">3. 번호 저장 기능</h3>
-        <p>
-          생성된 번호 조합은 구글 로그인을 통해 안전하게 클라우드에 저장하고 '저장된 번호' 메뉴에서 언제든 관리할 수 있습니다. 로또그래를 통해 현명한 조합을 시작하세요.
-        </p>
-        <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
-          <p className="text-xs text-gray-500 dark:text-gray-500">
-            * 본 서비스에서 제공하는 번호 조합은 통계적 확률과 수학적 랜덤 로직에 기반한 추천일 뿐, 로또 1등 당첨을 절대적으로 보장하지는 않습니다. 과도한 복권 구매를 지양하고 소소한 즐거움과 건전한 레저로 즐기시길 바랍니다.
+      {/* SEO 및 구글 애드센스 승인을 위한 텍스트 콘텐츠 (사이트 설명) - 대폭 확장 */}
+      <section className="mt-4 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 text-gray-600 dark:text-gray-400 space-y-6 text-sm sm:text-base leading-relaxed">
+        <header className="mb-6 border-b border-gray-100 dark:border-gray-800 pb-4">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">로또그래 - 무료 로또 번호 자동 생성기 완벽 활용 가이드</h2>
+          <p className="text-gray-500 dark:text-gray-400">
+            당첨 확률을 높이는 전략적인 로또 번호 추출 방법과 통계 기반 패턴 분석을 제공합니다.
+          </p>
+        </header>
+
+        <div>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">1. 로또그래란 무엇인가요?</h3>
+          <p>
+            <strong>로또그래</strong>는 단순한 무작위 난수 생성을 넘어, 사용자가 직접 번호 조합에 개입할 수 있는 <strong>스마트 로또 번호 자동 생성기</strong>입니다. 
+            매주 로또를 구매하시면서 어떤 번호를 선택할지 고민되신다면, 로또그래의 다양한 필터와 고정수/제외수 기능을 활용하여 나만의 최적화된 로또 조합을 만들어보세요. 
+            완전 무료로 제공되며, 구글 계정과 연동하여 나만의 특별한 번호를 클라우드에 안전하게 보관할 수 있습니다.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">2. 고정수와 제외수 설정 전략</h3>
+          <p className="mb-2">
+            전문가들이 로또 분석 시 가장 중요하게 생각하는 요소가 바로 <strong>고정수</strong>와 <strong>제외수</strong>입니다.
+          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>고정수 (최대 5개):</strong> 꿈에서 본 번호나 이번 주에 무조건 나올 것 같은 강한 예감이 드는 번호가 있다면 고정수로 지정하세요. 지정된 번호는 모든 생성 결과에 반드시 포함됩니다.
+            </li>
+            <li>
+              <strong>제외수:</strong> 최근 5주간 연속으로 출현했거나, 본인만의 분석 통계에 따라 '이번 회차에는 절대 나오지 않을 것 같다'고 판단되는 번호들을 제외수로 지정하세요. 제외수는 난수 생성 범위에서 완전히 배제되므로 불필요한 조합을 줄이는 데 핵심적인 역할을 합니다.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">3. 확률을 높이는 패턴 필터 분석</h3>
+          <p className="mb-2">
+            역대 로또 당첨 번호들을 분석해보면, 특정 패턴을 그리는 경우가 많습니다. 로또그래는 이러한 통계적 확률을 기반으로 세 가지 강력한 패턴 필터를 제공합니다.
+          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>홀짝 균형 (2:4 ~ 4:2 비율):</strong> 역대 로또 당첨 번호의 가장 흔한 홀짝 비율은 3:3, 2:4, 4:2 입니다. 극단적인 6:0이나 0:6 비율은 당첨 확률이 극히 낮습니다. 이 필터를 사용하면 가장 당첨 확률이 높은 홀짝 밸런스를 유지한 번호만 추출합니다.
+            </li>
+            <li>
+              <strong>합계 구간 (100 ~ 170):</strong> 6개 당첨 번호의 합을 구해보면, 주로 120에서 160 사이에 위치하는 경우가 전체의 약 70% 이상을 차지합니다. 총합이 100~170 사이인 안정적인 구간의 번호만 필터링하여 생성해줍니다.
+            </li>
+            <li>
+              <strong>연속 번호 포함:</strong> '14, 15'나 '31, 32'처럼 연속된 숫자가 포함되어 당첨되는 회차가 전체의 절반이 넘습니다. 연속된 숫자를 강제로 1쌍 이상 포함하도록 하는 유용한 패턴 필터입니다.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">4. 로또그래 자주 묻는 질문 (FAQ)</h3>
+          <div className="space-y-4">
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 생성된 번호를 저장할 수 있나요?</strong>
+              <p className="text-sm">A. 네, 우측 상단의 구글 로그인을 진행하시면 번호 옆에 '저장하기' 버튼이 활성화됩니다. 저장된 번호는 상단 '저장된 번호' 메뉴에서 회차별로 확인할 수 있습니다.</p>
+            </div>
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 모바일에서도 잘 작동하나요?</strong>
+              <p className="text-sm">A. 로또그래는 반응형 웹으로 제작되어 PC, 스마트폰, 태블릿 등 어떤 환경에서도 최적화된 화면과 애니메이션을 제공합니다.</p>
+            </div>
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 서비스 이용 요금이 있나요?</strong>
+              <p className="text-sm">A. 완전 무료 서비스입니다. 어떠한 형태의 유료 결제나 회원 가입비도 요구하지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+          <p className="text-xs text-gray-500 dark:text-gray-500 leading-normal">
+            * 면책 조항: 본 '로또그래' 서비스에서 제공하는 번호 조합은 통계적 확률과 수학적 난수 알고리즘에 기반한 결과물일 뿐, 로또 1등 당첨을 어떠한 경우에도 절대적으로 보장하지 않습니다. 
+            생성된 번호를 구매하는 것은 전적으로 사용자의 본인 판단과 책임 하에 이루어져야 합니다. 과도한 복권 구매를 지양하시고, 일주일의 소소한 즐거움과 건전한 레저 활동으로만 즐기시길 권장합니다.
           </p>
         </div>
       </section>

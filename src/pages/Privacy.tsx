@@ -2,7 +2,7 @@ import { Shield, Lock, Eye, Mail } from 'lucide-react';
 
 export default function Privacy() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
       <div className="flex items-center gap-3 mb-6 border-b border-gray-200 dark:border-gray-800 pb-4">
         <Shield className="w-8 h-8 text-blue-600 dark:text-blue-400" />
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">개인정보처리방침</h1>
@@ -95,7 +95,7 @@ export default function Privacy() {
           <div className="bg-gray-50 dark:bg-gray-800/60 p-4 rounded-xl text-sm space-y-1">
             <p><strong>서비스명:</strong> 로또그래 (LottoGrae)</p>
             <p><strong>운영자:</strong> 로또그래 운영팀</p>
-            <p><strong>공식 문의 이메일:</strong> <a href="mailto:cheeb0105@gmail.com" className="text-blue-600 dark:text-blue-400 underline">cheeb0105@gmail.com</a></p>
+            <p><strong>공식 문의 이메일:</strong> <a href="mailto:lottograe@gmail.com" className="text-blue-600 dark:text-blue-400 underline">lottograe@gmail.com</a></p>
             <p><strong>시행일자:</strong> 2025년 1월 1일 (최신 개정: 2026년)</p>
           </div>
         </section>

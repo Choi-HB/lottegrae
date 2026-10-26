@@ -84,7 +84,7 @@ export default function MyNumbers() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
+    <div className="w-full max-w-4xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 overflow-hidden">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
           <Save className="w-6 h-6 mr-2 text-blue-600 dark:text-blue-400" />

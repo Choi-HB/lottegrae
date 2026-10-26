@@ -33,7 +33,7 @@ export default function RecommendedSites() {
   ];
 
   return (
-    <section className="mt-8 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8">
+    <section className="w-full max-w-full overflow-hidden mt-8 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-8">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
           <span>추천 패밀리 사이트</span>

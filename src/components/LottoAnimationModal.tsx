@@ -81,7 +81,7 @@ export default function LottoAnimationModal({ isOpen, onClose, combinations }: L
       onClick={onClose}
     >
       <div 
-        className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-md p-6 shadow-2xl overflow-y-auto max-h-[90vh] relative flex flex-col items-center"
+        className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl overflow-y-auto overflow-x-hidden max-h-[90vh] relative flex flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
         {stage === 'done' && (

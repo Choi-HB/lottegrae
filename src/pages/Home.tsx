@@ -133,41 +133,41 @@ export default function Home() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
+    <div className="w-full max-w-4xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 overflow-hidden">
       
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3 tracking-tight">당첨을 향한 스마트한 선택</h1>
-        <p className="text-gray-600 dark:text-gray-400">데이터 기반 분석과 다양한 패턴으로 나만의 로또 번호를 생성하세요.</p>
+      <div className="text-center mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 tracking-tight">당첨을 향한 스마트한 선택</h1>
+        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">데이터 기반 분석과 다양한 패턴으로 나만의 로또 번호를 생성하세요.</p>
       </div>
 
-      <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 mb-8">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold flex items-center text-gray-900 dark:text-white">
-            <Settings2 className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400" />
-            생성 옵션 설정
+      <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
+        <div className="flex items-center justify-between mb-5 sm:mb-6">
+          <h2 className="text-lg sm:text-xl font-bold flex items-center text-gray-900 dark:text-white">
+            <Settings2 className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400 shrink-0" />
+            <span>생성 옵션 설정</span>
           </h2>
-          <button onClick={resetSelection} className="text-sm flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
-            <RotateCcw className="w-4 h-4 mr-1" />
+          <button onClick={resetSelection} className="text-xs sm:text-sm flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1" />
             초기화
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           <div>
-            <div className="flex justify-between items-end mb-3">
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">고정수 포함 (최대 5개)</label>
+            <div className="flex justify-between items-end mb-2.5 sm:mb-3">
+              <label className="block text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">고정수 포함 (최대 5개)</label>
               <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">{included.length}개 선택됨</span>
             </div>
-            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1 sm:gap-1.5 sm:gap-2">
               {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
                 <button
                   key={`inc-${num}`}
                   onClick={() => toggleNumber(num, 'include')}
                   disabled={excluded.includes(num)}
                   className={cn(
-                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-sm border",
+                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-xs border",
                     included.includes(num)
-                      ? getNumberColor(num) + ' border-transparent scale-105 shadow-md'
+                      ? getNumberColor(num) + ' border-transparent ring-2 ring-blue-500 ring-offset-1 dark:ring-offset-gray-900 shadow-md'
                       : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
                   )}
                 >
@@ -178,20 +178,20 @@ export default function Home() {
           </div>
 
           <div>
-            <div className="flex justify-between items-end mb-3">
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">제외수 설정</label>
+            <div className="flex justify-between items-end mb-2.5 sm:mb-3">
+              <label className="block text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">제외수 설정</label>
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">{excluded.length}개 선택됨</span>
             </div>
-            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1 sm:gap-1.5 sm:gap-2">
               {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
                 <button
                   key={`exc-${num}`}
                   onClick={() => toggleNumber(num, 'exclude')}
                   disabled={included.includes(num)}
                   className={cn(
-                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-sm border",
+                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-xs border",
                     excluded.includes(num)
-                      ? getNumberColor(num) + " border-transparent scale-105 opacity-80 shadow-md"
+                      ? getNumberColor(num) + " border-transparent ring-2 ring-red-500 ring-offset-1 dark:ring-offset-gray-900 opacity-80 shadow-md"
                       : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
                   )}
                 >
@@ -202,27 +202,27 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4 w-full sm:w-auto">
-            <div className="flex-1 sm:flex-none">
+        <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+            <div className="flex-1 sm:w-44">
               <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">패턴 설정</label>
               <select
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value as PatternType)}
-                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5"
+                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-xs sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 sm:p-2.5"
               >
                 <option value="random">완전 랜덤</option>
                 <option value="even_odd">홀짝 균형 (2:4 ~ 4:2)</option>
                 <option value="sum_range">합계 구간 (100 ~ 170)</option>
-                <option value="consecutive">연속 번호 포함 (예: 14, 15)</option>
+                <option value="consecutive">연속 번호 포함</option>
               </select>
             </div>
-            <div className="flex-1 sm:flex-none">
+            <div className="flex-1 sm:w-28">
               <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">생성 개수</label>
               <select
                 value={generatedCount}
                 onChange={(e) => setGeneratedCount(Number(e.target.value))}
-                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5"
+                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-xs sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 sm:p-2.5"
               >
                 {[1, 5, 10].map(n => (
                   <option key={n} value={n}>{n}개</option>
@@ -233,26 +233,26 @@ export default function Home() {
           
           <button
             onClick={generateLotto}
-            className="w-full sm:w-auto flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors shadow-sm"
+            className="w-full sm:w-auto flex items-center justify-center px-6 sm:px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors shadow-sm"
           >
-            <Dices className="w-5 h-5 mr-2" />
-            번호 생성하기
+            <Dices className="w-5 h-5 mr-2 shrink-0" />
+            <span>번호 생성하기</span>
           </button>
         </div>
       </div>
 
       {results.length > 0 && (
-        <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 mb-8">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">생성 결과</h3>
-          <div className="space-y-4">
+        <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
+          <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-4">생성 결과</h3>
+          <div className="space-y-3 sm:space-y-4">
             {results.map((comb, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row items-center justify-between p-3.5 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 gap-3">
-                <div className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2 justify-center w-full sm:w-auto">
+              <div key={idx} className="flex flex-col sm:flex-row items-center justify-between p-3 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 gap-3 w-full overflow-hidden">
+                <div className="flex flex-nowrap gap-1.5 sm:gap-2 justify-center items-center w-full sm:w-auto overflow-x-auto py-1">
                   {(comb || []).map((num, i) => (
                     <div
                       key={i}
                       className={cn(
-                        "w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xs sm:text-sm md:text-base font-bold shadow-sm shrink-0",
+                        "w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xs sm:text-sm md:text-base font-bold shadow-xs shrink-0",
                         getNumberColor(num)
                       )}
                     >
@@ -263,9 +263,9 @@ export default function Home() {
                 <button
                   onClick={() => saveCombination(comb)}
                   disabled={isSaving}
-                  className="w-full sm:w-auto flex items-center justify-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm font-medium transition-colors"
+                  className="w-full sm:w-auto flex items-center justify-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-xs sm:text-sm font-medium transition-colors shrink-0"
                 >
-                  <Save className="w-4 h-4 mr-2" />
+                  <Save className="w-4 h-4 mr-1.5" />
                   저장하기
                 </button>
               </div>

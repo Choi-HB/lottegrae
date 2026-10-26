@@ -2,7 +2,7 @@ import { FileText, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react
 
 export default function Terms() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
       <div className="flex items-center gap-3 mb-6 border-b border-gray-200 dark:border-gray-800 pb-4">
         <FileText className="w-8 h-8 text-blue-600 dark:text-blue-400" />
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">서비스 이용약관</h1>
@@ -68,7 +68,7 @@ export default function Terms() {
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">제5조 (문의 및 분쟁 해결)</h2>
           <p className="mb-2">서비스 이용과 관련한 문의사항이나 건의사항은 아래의 운영팀 이메일로 접수하실 수 있습니다.</p>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            운영자 공식 이메일: <a href="mailto:cheeb0105@gmail.com" className="text-blue-600 dark:text-blue-400 underline font-medium">cheeb0105@gmail.com</a>
+            운영자 공식 이메일: <a href="mailto:lottograe@gmail.com" className="text-blue-600 dark:text-blue-400 underline font-medium">lottograe@gmail.com</a>
           </p>
         </section>
       </div>

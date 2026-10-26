@@ -3,7 +3,7 @@ import AdBanner from '../components/AdBanner';
 
 export default function About() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
       {/* Hero header */}
       <div className="text-center mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 text-xs font-semibold mb-4 border border-green-200 dark:border-green-800">
@@ -104,8 +104,8 @@ export default function About() {
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-gray-200/60 dark:border-gray-700/60">
               <span className="text-gray-500 dark:text-gray-400 font-medium">공식 대표 이메일</span>
-              <a href="mailto:cheeb0105@gmail.com" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                cheeb0105@gmail.com
+              <a href="mailto:lottograe@gmail.com" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                lottograe@gmail.com
               </a>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1">

@@ -83,22 +83,22 @@ export default function TaxCalculator() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
-      <div className="text-center mb-10">
+    <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
+      <div className="text-center mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-blue-200 dark:border-blue-800">
           <Calculator className="w-4 h-4" />
           <span>로또 6/45 당첨금 계산기 · 최신 세법 반영</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-3 sm:mb-4">
           로또 당첨금 계산기
         </h1>
-        <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
           로또 당첨금액을 입력하시면 소득세와 지방소득세를 원천징수한 실제 통장 입금액(실수령액)을 즉시 계산해 드립니다.
         </p>
       </div>
 
       {/* Calculator Card */}
-      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8 mb-10">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-4 sm:p-8 mb-8 sm:mb-10 overflow-hidden">
         <div className="mb-6">
           <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
             당첨금액 입력 (원)
@@ -204,7 +204,7 @@ export default function TaxCalculator() {
       </div>
 
       {/* Comprehensive Tax Guide & Knowledge Section */}
-      <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8 space-y-8 text-gray-700 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
+      <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-4 sm:p-8 space-y-6 sm:space-y-8 text-gray-700 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-8 overflow-hidden">
         <header className="border-b border-gray-100 dark:border-gray-800 pb-4">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
             <Info className="w-6 h-6 text-blue-600 dark:text-blue-400" />

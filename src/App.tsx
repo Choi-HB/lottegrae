@@ -23,10 +23,10 @@ export default function App() {
   return (
     <ErrorBoundary>
       <Router>
-      <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200 font-sans">
+      <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200 font-sans w-full max-w-full overflow-x-hidden">
         <Toast />
         <Header />
-        <main className="flex-1 flex flex-col">
+        <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/tax-calculator" element={<TaxCalculator />} />

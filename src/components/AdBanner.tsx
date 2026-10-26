@@ -15,7 +15,7 @@ export default function AdBanner({ className = '' }: AdBannerProps) {
   }, []);
 
   return (
-    <div className={`w-full flex flex-col items-center justify-center my-6 ${className}`}>
+    <div className={`w-full max-w-full overflow-hidden flex flex-col items-center justify-center my-6 ${className}`}>
       <div className="w-full max-w-4xl min-h-[90px] bg-gray-50 dark:bg-gray-800/40 rounded-xl flex flex-col items-center justify-center overflow-hidden border border-gray-100 dark:border-gray-800/80 p-2">
         <span className="text-[11px] text-gray-400 dark:text-gray-500 mb-1 font-medium tracking-wider uppercase">
           광고

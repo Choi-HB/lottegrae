@@ -124,13 +124,13 @@ export default function LottoAnimationModal({ isOpen, onClose, combinations }: L
           </div>
 
           {/* Drawn Balls */}
-          <div className="flex flex-col gap-3 items-center w-full mt-2 px-2">
+          <div className="flex flex-col gap-3 items-center w-full mt-2 px-1 sm:px-2">
             {drawnCombinations.map((combo, cIdx) => (
               <motion.div
                 key={`combo-${cIdx}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex gap-2"
+                className="flex gap-1.5 sm:gap-2 justify-center"
               >
                 {(combo || []).map((num, i) => (
                   <div
@@ -149,7 +149,7 @@ export default function LottoAnimationModal({ isOpen, onClose, combinations }: L
             {stage === 'drawing' && (
               <motion.div
                 key="current-combo"
-                className="flex gap-2 h-10"
+                className="flex gap-1.5 sm:gap-2 justify-center h-10"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >

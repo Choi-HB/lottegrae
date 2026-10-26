@@ -10,6 +10,11 @@ import Home from './pages/Home';
 import MyNumbers from './pages/MyNumbers';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
+import About from './pages/About';
+import Guide from './pages/Guide';
+import TaxCalculator from './pages/TaxCalculator';
+import Statistics from './pages/Statistics';
+import ResponsibleGaming from './pages/ResponsibleGaming';
 import Toast from './components/Toast';
 
 import ErrorBoundary from './components/ErrorBoundary';
@@ -24,6 +29,11 @@ export default function App() {
         <main className="flex-1 flex flex-col">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/tax-calculator" element={<TaxCalculator />} />
+            <Route path="/statistics" element={<Statistics />} />
+            <Route path="/guide" element={<Guide />} />
+            <Route path="/responsible-gaming" element={<ResponsibleGaming />} />
+            <Route path="/about" element={<About />} />
             <Route path="/my-numbers" element={<MyNumbers />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />

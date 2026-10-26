@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2 } from 'lucide-react';
+import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2, Calculator, BarChart3, BookOpen, ShieldCheck, ArrowRight } from 'lucide-react';
 import { cn, getNumberColor } from '../lib/utils';
 import LottoAnimationModal from '../components/LottoAnimationModal';
 import AdBanner from '../components/AdBanner';
@@ -157,16 +158,16 @@ export default function Home() {
               <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">고정수 포함 (최대 5개)</label>
               <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">{included.length}개 선택됨</span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1.5 sm:gap-2">
               {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
                 <button
                   key={`inc-${num}`}
                   onClick={() => toggleNumber(num, 'include')}
                   disabled={excluded.includes(num)}
                   className={cn(
-                    "w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all shadow-sm border",
+                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-sm border",
                     included.includes(num)
-                      ? getNumberColor(num) + ' border-transparent scale-110'
+                      ? getNumberColor(num) + ' border-transparent scale-105 shadow-md'
                       : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
                   )}
                 >
@@ -181,16 +182,16 @@ export default function Home() {
               <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">제외수 설정</label>
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">{excluded.length}개 선택됨</span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1.5 sm:gap-2">
               {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
                 <button
                   key={`exc-${num}`}
                   onClick={() => toggleNumber(num, 'exclude')}
                   disabled={included.includes(num)}
                   className={cn(
-                    "w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all shadow-sm border",
+                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-sm border",
                     excluded.includes(num)
-                      ? getNumberColor(num) + " border-transparent scale-110 opacity-80"
+                      ? getNumberColor(num) + " border-transparent scale-105 opacity-80 shadow-md"
                       : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
                   )}
                 >
@@ -245,13 +246,13 @@ export default function Home() {
           <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">생성 결과</h3>
           <div className="space-y-4">
             {results.map((comb, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800">
-                <div className="flex gap-2 mb-3 sm:mb-0">
+              <div key={idx} className="flex flex-col sm:flex-row items-center justify-between p-3.5 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 gap-3">
+                <div className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2 justify-center w-full sm:w-auto">
                   {(comb || []).map((num, i) => (
                     <div
                       key={i}
                       className={cn(
-                        "w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-sm sm:text-base font-bold shadow-sm",
+                        "w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xs sm:text-sm md:text-base font-bold shadow-sm shrink-0",
                         getNumberColor(num)
                       )}
                     >
@@ -272,6 +273,73 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* 함께 이용하면 좋은 로또 정보 & 도구 */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <Link
+          to="/tax-calculator"
+          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-md transition-all group"
+        >
+          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <Calculator className="w-5 h-5" />
+          </div>
+          <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
+            <span>당첨금 계산기</span>
+            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition-colors" />
+          </h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            2026년 최신 소득세법 반영, 로또 당첨금 실수령액 및 세금 즉시 계산
+          </p>
+        </Link>
+
+        <Link
+          to="/statistics"
+          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-md transition-all group"
+        >
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <BarChart3 className="w-5 h-5" />
+          </div>
+          <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
+            <span>확률 & 통계 분석</span>
+            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-indigo-500 transition-colors" />
+          </h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            1/8,145,060 수학 공식, 도박사의 오류 진실, 홀짝·합계 분포 차트
+          </p>
+        </Link>
+
+        <Link
+          to="/guide"
+          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-md transition-all group"
+        >
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
+            <span>구매 & 수령 가이드</span>
+            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-emerald-500 transition-colors" />
+          </h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            토요일 20시 마감 시간, 1등 농협 본점 방문 수령 절차 및 1년 시효
+          </p>
+        </Link>
+
+        <Link
+          to="/responsible-gaming"
+          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500 hover:shadow-md transition-all group"
+        >
+          <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <ShieldCheck className="w-5 h-5" />
+          </div>
+          <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
+            <span>건전 복권 문화</span>
+            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-teal-500 transition-colors" />
+          </h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            1회 10만 원 구매 한도 준수, 과몰입 자가진단 및 1336 상담 안내
+          </p>
+        </Link>
+      </div>
 
       {/* SEO 및 구글 애드센스 승인을 위한 텍스트 콘텐츠 (사이트 설명) - 대폭 확장 */}
       <section className="mt-4 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 text-gray-600 dark:text-gray-400 space-y-6 text-sm sm:text-base leading-relaxed">

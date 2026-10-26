@@ -5,7 +5,6 @@ import { collection, getDocs, deleteDoc, doc, query, orderBy } from 'firebase/fi
 import { Trash2, Loader2, Save } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { format } from 'date-fns';
-import AdBanner from '../components/AdBanner';
 import { useToast } from '../hooks/useToast';
 
 interface SavedCombination {
@@ -106,12 +105,12 @@ export default function MyNumbers() {
                 <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">
                   {format(comb.createdAt?.toDate ? comb.createdAt.toDate() : (comb.createdAt || Date.now()), 'yyyy년 MM월 dd일 HH:mm')}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2">
                   {(comb.numbers || []).map((num, i) => (
                     <div
                       key={i}
                       className={cn(
-                        "w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-sm sm:text-base font-bold shadow-sm",
+                        "w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xs sm:text-sm md:text-base font-bold shadow-sm shrink-0",
                         getNumberColor(num)
                       )}
                     >
@@ -131,8 +130,6 @@ export default function MyNumbers() {
           ))}
         </div>
       )}
-      
-      <AdBanner />
     </div>
   );
 }

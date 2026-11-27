@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://lottograe.pages.dev/sitemap.xml

@@ -77,7 +77,7 @@ export default function MyNumbers() {
     return (
       <div className="max-w-4xl mx-auto py-16 px-4 text-center">
         <Save className="w-16 h-16 mx-auto text-gray-300 dark:text-gray-700 mb-4" />
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">로그인이 필요합니다</h2>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">내 번호 보관함 - 로그인이 필요합니다</h1>
         <p className="text-gray-500 dark:text-gray-400">내 번호를 저장하고 관리하려면 로그인해주세요.</p>
       </div>
     );

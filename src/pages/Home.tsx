@@ -183,14 +183,9 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
             {/* Easy Game Count Adjuster */}
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-gray-700 dark:text-gray-300">
-                  생성 게임 수 간편 조절
-                </label>
-                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md">
-                  {generatedCount}게임 (₩{(generatedCount * 1000).toLocaleString('ko-KR')})
-                </span>
-              </div>
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">
+                생성 게임 수 간편 조절
+              </label>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <div className="flex items-center bg-gray-100 dark:bg-gray-800 rounded-xl p-1 border border-gray-200 dark:border-gray-700">
                   <button

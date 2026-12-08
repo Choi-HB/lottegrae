@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { auth } from '../firebase';
 import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
-import { Menu, X, User as UserIcon, LogOut, Sun, Moon, Dices, BarChart3, Save, Calculator, BookOpen } from 'lucide-react';
+import { Menu, X, User as UserIcon, LogOut, Sun, Moon, Dices, BarChart3, Save, Calculator, BookOpen, BookOpenCheck } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
 import { useToast } from '../hooks/useToast';
@@ -51,6 +51,7 @@ export default function Header() {
     { to: '/', label: '번호 생성', icon: <Dices className="w-4 h-4 mr-1.5" /> },
     { to: '/tax-calculator', label: '당첨금 계산기', icon: <Calculator className="w-4 h-4 mr-1.5" /> },
     { to: '/statistics', label: '확률·통계', icon: <BarChart3 className="w-4 h-4 mr-1.5" /> },
+    { to: '/columns', label: '심층 칼럼', icon: <BookOpenCheck className="w-4 h-4 mr-1.5" /> },
     { to: '/guide', label: '이용 가이드', icon: <BookOpen className="w-4 h-4 mr-1.5" /> },
     { to: '/my-numbers', label: '저장된 번호', icon: <Save className="w-4 h-4 mr-1.5" /> },
   ];

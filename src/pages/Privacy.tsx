@@ -1,8 +1,10 @@
 import { Shield, Lock, Eye, Mail } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 
 export default function Privacy() {
   return (
     <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
+      <SeoHead path="/privacy" />
       <div className="flex items-center gap-3 mb-6 border-b border-gray-200 dark:border-gray-800 pb-4">
         <Shield className="w-8 h-8 text-blue-600 dark:text-blue-400" />
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">개인정보처리방침</h1>

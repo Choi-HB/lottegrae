@@ -1,9 +1,11 @@
-import { BookOpen, MapPin, Clock, Trophy, AlertCircle, CheckCircle, FileText, Building2 } from 'lucide-react';
+import { BookOpen, MapPin, Clock, Trophy, AlertCircle, CheckCircle, FileText, Building2, Smartphone } from 'lucide-react';
 import AdBanner from '../components/AdBanner';
+import SeoHead from '../components/SeoHead';
 
 export default function Guide() {
   return (
     <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
+      <SeoHead path="/guide" />
       {/* Header */}
       <div className="text-center mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-4 border border-emerald-200 dark:border-emerald-800">
@@ -219,6 +221,53 @@ export default function Guide() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Section 6: Online vs Offline Comparison & QR check */}
+        <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <Smartphone className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+            6. 오프라인 판매점 구매 vs 동행복권 인터넷 구매 비교
+          </h2>
+          <div className="overflow-x-auto mb-5">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800 text-xs sm:text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-800/60">
+                <tr>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">구분</th>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">오프라인 복권 판매점</th>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">동행복권 공식 인터넷 구매</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">구매 한도</td>
+                  <td className="px-4 py-2.5">1인 1회 최대 10만 원</td>
+                  <td className="px-4 py-2.5">1회차당 1인 5,000원 (PC·모바일웹)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">결제 수단</td>
+                  <td className="px-4 py-2.5">현금만 가능 (신용카드 불가)</td>
+                  <td className="px-4 py-2.5">가상계좌 예치금 충전 (케이뱅크 등)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">4·5등 수령</td>
+                  <td className="px-4 py-2.5">판매점 직접 방문해 현금/교환</td>
+                  <td className="px-4 py-2.5">추첨 후 예치금 계좌로 자동 입금</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">분실 위험</td>
+                  <td className="px-4 py-2.5">실물 종이 분실 시 수령 불가</td>
+                  <td className="px-4 py-2.5">계정 내 전자 보관으로 분실 위험 없음</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800 text-xs sm:text-sm">
+            <strong className="block text-gray-900 dark:text-white mb-1">QR코드 당첨 확인 시 주의사항</strong>
+            <p className="text-gray-600 dark:text-gray-400">
+              종이 복권 상단 우측의 QR코드를 스마트폰 카메라로 스캔하면 동행복권 공식 당첨 확인 페이지로 연결됩니다. 단, 공식 도메인(<code>dhlottery.co.kr</code>)이 맞는지 확인하고, QR 확인 후에도 4·5등 교환 전 실물 복권을 훼손하지 않도록 주의하세요.
+            </p>
           </div>
         </section>
 

@@ -63,6 +63,11 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li>
+                <Link to="/columns" className="text-gray-600 dark:text-gray-400 hover:text-green-700 dark:hover:text-green-400 transition-colors">
+                  로또 데이터 심층 칼럼
+                </Link>
+              </li>
+              <li>
                 <Link to="/guide" className="text-gray-600 dark:text-gray-400 hover:text-green-700 dark:hover:text-green-400 transition-colors">
                   로또 6/45 구매·수령 가이드
                 </Link>
@@ -111,6 +116,15 @@ export default function Footer() {
               <span>추천 패밀리 사이트</span>
             </div>
             <div className="flex flex-wrap items-center gap-2 max-w-full">
+              <a
+                href="https://yaongtrans.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400 hover:border-green-500 transition-all font-medium text-[11px] sm:text-xs shadow-xs"
+              >
+                <span>고양이 음성 분석실</span>
+                <ExternalLink className="w-3 h-3 text-gray-400 shrink-0" />
+              </a>
               <a
                 href="https://personalcolor-ao0.pages.dev/"
                 target="_blank"

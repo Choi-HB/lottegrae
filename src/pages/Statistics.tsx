@@ -1,8 +1,12 @@
-import { BarChart3, PieChart, TrendingUp, HelpCircle, AlertOctagon, CheckCircle2, Sigma } from 'lucide-react';
+import { useState } from 'react';
+import { BarChart3, TrendingUp, AlertOctagon, Sigma, Calculator, Sparkles } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell } from 'recharts';
 import AdBanner from '../components/AdBanner';
+import SeoHead from '../components/SeoHead';
 
 export default function Statistics() {
+  const [estFirstPrize, setEstFirstPrize] = useState<number>(2000000000);
+
   // Odd/Even distribution data
   const oddEvenData = [
     { ratio: '0:6', percent: 1.2, count: '1.2%' },
@@ -26,8 +30,29 @@ export default function Statistics() {
     { range: '201~', percent: 1.6 },
   ];
 
+  // AC value combinatorial distribution across 8,145,060 combinations
+  const acDistData = [
+    { ac: 'AC 0~4', percent: 2.8 },
+    { ac: 'AC 5', percent: 6.1 },
+    { ac: 'AC 6', percent: 12.1 },
+    { ac: 'AC 7', percent: 19.8 },
+    { ac: 'AC 8', percent: 26.4 },
+    { ac: 'AC 9', percent: 20.7 },
+    { ac: 'AC 10', percent: 12.1 },
+  ];
+
+  // Expected value calculation per 1,000 KRW ticket (gross)
+  const ev1 = estFirstPrize / 8145060;
+  const ev2 = 55000000 / 1357510;
+  const ev3 = 1450000 / 35724;
+  const ev4 = 50000 / 733;
+  const ev5 = 5000 / 45;
+  const totalGrossEV = Math.round(ev1 + ev2 + ev3 + ev4 + ev5);
+  const returnRate = ((totalGrossEV / 1000) * 100).toFixed(1);
+
   return (
     <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
+      <SeoHead path="/statistics" />
       {/* Header */}
       <div className="text-center mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-4 border border-indigo-200 dark:border-indigo-800">
@@ -198,11 +223,92 @@ export default function Statistics() {
           </div>
         </section>
 
+        {/* AC Value & Combinatorial Distribution */}
+        <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+            <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+            4. AC값(산술적 복잡도) 조합론 분포
+          </h2>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+            6개의 번호 쌍이 만드는 15개 차이값 중 서로 다른 값의 개수에서 5를 뺀 지표가 <strong>AC값(0~10)</strong>입니다. 전체 8,145,060개 조합 가운데 <strong>AC 7~10 구간이 약 79%</strong>를 차지합니다.
+          </p>
+          <div className="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={acDistData}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                  <XAxis dataKey="ac" tick={{ fontSize: 11 }} />
+                  <YAxis tick={{ fontSize: 11 }} />
+                  <Tooltip formatter={(value: any) => [`${value}%`, '전체 조합 비중']} />
+                  <Bar dataKey="percent" radius={[4, 4, 0, 0]}>
+                    {acDistData.map((entry, index) => (
+                      <Cell
+                        key={`cell-ac-${index}`}
+                        fill={['AC 7', 'AC 8', 'AC 9', 'AC 10'].includes(entry.ac) ? '#7C3AED' : '#94A3B8'}
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </section>
+
+        {/* Interactive Expected Value Simulator */}
+        <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+            <Calculator className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            5. 로또 1게임(1,000원) 수학적 기대값(EV) 계산기
+          </h2>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-5">
+            한국 로또 6/45는 총 판매액의 50%를 당첨금으로 배분하고, 나머지 50%는 복권기금(42%) 및 운영비로 사용됩니다. 예상 1등 당첨금에 따른 1게임당 세전 기대가치를 확인해 보세요.
+          </p>
+          <div className="mb-5">
+            <div className="flex flex-wrap gap-2 mb-3">
+              {[
+                { label: '1등 10억 원', value: 1000000000 },
+                { label: '1등 20억 원 (평균)', value: 2000000000 },
+                { label: '1등 35억 원', value: 3500000000 },
+                { label: '이월 50억 원', value: 5000000000 },
+              ].map((preset) => (
+                <button
+                  key={preset.value}
+                  onClick={() => setEstFirstPrize(preset.value)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    estFirstPrize === preset.value
+                      ? 'bg-blue-600 text-white border-blue-600'
+                      : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40 text-center">
+              <div>
+                <span className="text-xs text-gray-500 dark:text-gray-400 block">1게임 구매 비용</span>
+                <strong className="text-lg font-bold text-gray-900 dark:text-white">1,000원</strong>
+              </div>
+              <div>
+                <span className="text-xs text-gray-500 dark:text-gray-400 block">수학적 기대값 (세전)</span>
+                <strong className="text-lg font-extrabold text-blue-600 dark:text-blue-400">약 {totalGrossEV.toLocaleString('ko-KR')}원</strong>
+              </div>
+              <div>
+                <span className="text-xs text-gray-500 dark:text-gray-400 block">이론적 환급률</span>
+                <strong className="text-lg font-bold text-gray-900 dark:text-white">{returnRate}%</strong>
+              </div>
+            </div>
+          </div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            * 기대값은 1~5등 각 등위의 당첨 확률에 평균 당첨금을 곱해 합산한 수치입니다. 세전 환급률이 50% 내외이므로 로또는 재테크가 아닌 건전한 여가로 즐기는 것이 수학적으로 합리적입니다.
+          </p>
+        </section>
+
         {/* Gambler's Fallacy & Independent Trials */}
         <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
             <AlertOctagon className="w-6 h-6 text-amber-500" />
-            4. 통계학적 오류: '도박사의 오류'와 '독립시행'의 진실
+            6. 통계학적 오류: '도박사의 오류'와 '독립시행'의 진실
           </h2>
           <div className="space-y-4">
             <p>

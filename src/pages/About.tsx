@@ -1,9 +1,11 @@
 import { Dices, Sparkles, Shield, HeartHandshake, Mail, Code2, Users, CheckCircle } from 'lucide-react';
 import AdBanner from '../components/AdBanner';
+import SeoHead from '../components/SeoHead';
 
 export default function About() {
   return (
     <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
+      <SeoHead path="/about" />
       {/* Hero header */}
       <div className="text-center mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 text-xs font-semibold mb-4 border border-green-200 dark:border-green-800">

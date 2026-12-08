@@ -6,6 +6,7 @@ import { Trash2, Loader2, Save } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { format } from 'date-fns';
 import { useToast } from '../hooks/useToast';
+import SeoHead from '../components/SeoHead';
 
 interface SavedCombination {
   id: string;
@@ -68,6 +69,7 @@ export default function MyNumbers() {
   if (loading || isFetching) {
     return (
       <div className="flex justify-center items-center h-64">
+        <SeoHead path="/my-numbers" />
         <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     );
@@ -76,6 +78,7 @@ export default function MyNumbers() {
   if (!user) {
     return (
       <div className="max-w-4xl mx-auto py-16 px-4 text-center">
+        <SeoHead path="/my-numbers" />
         <Save className="w-16 h-16 mx-auto text-gray-300 dark:text-gray-700 mb-4" />
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">내 번호 보관함 - 로그인이 필요합니다</h1>
         <p className="text-gray-500 dark:text-gray-400">내 번호를 저장하고 관리하려면 로그인해주세요.</p>
@@ -85,6 +88,7 @@ export default function MyNumbers() {
 
   return (
     <div className="w-full max-w-4xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 overflow-hidden">
+      <SeoHead path="/my-numbers" />
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
           <Save className="w-6 h-6 mr-2 text-blue-600 dark:text-blue-400" />

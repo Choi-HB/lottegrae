@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Calculator, DollarSign, HelpCircle, FileCheck, Info, ShieldCheck, Sparkles } from 'lucide-react';
+import { Calculator, DollarSign, HelpCircle, FileCheck, Info, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import AdBanner from '../components/AdBanner';
+import SeoHead from '../components/SeoHead';
 
 export default function TaxCalculator() {
   const [prizeInput, setPrizeInput] = useState<string>('2000000000'); // default 2 billion KRW
+  const [splitCount, setSplitCount] = useState<number>(1);
 
   // Parse input
   const rawAmount = parseInt(prizeInput.replace(/[^0-9]/g, ''), 10) || 0;
@@ -82,8 +84,13 @@ export default function TaxCalculator() {
     { label: '30억 원', value: '3000000000' },
   ];
 
+  const perPersonNet = splitCount > 1 ? Math.floor(result.netAmount / splitCount) : result.netAmount;
+
+  const referenceBrackets = [10000000, 50000000, 100000000, 300000000, 500000000, 1000000000, 2000000000, 3000000000, 5000000000];
+
   return (
     <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 overflow-hidden">
+      <SeoHead path="/tax-calculator" />
       <div className="text-center mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-blue-200 dark:border-blue-800">
           <Calculator className="w-4 h-4" />
@@ -201,7 +208,91 @@ export default function TaxCalculator() {
             </div>
           </div>
         </div>
+
+        {/* Group Purchase Split Calculator */}
+        <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 className="font-bold text-base text-gray-900 dark:text-white flex items-center gap-2">
+                <Users className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                공동구매 인원별 1인당 실수령액 계산
+              </h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                가족, 동료와 함께 구매한 경우 인원수로 나눈 세후 예상 수령액을 확인하세요.
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {[1, 2, 3, 4, 5, 6, 8, 10].map((cnt) => (
+                <button
+                  key={cnt}
+                  onClick={() => setSplitCount(cnt)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                    splitCount === cnt
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-indigo-400'
+                  }`}
+                >
+                  {cnt}명
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-100 dark:border-indigo-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span className="text-xs text-indigo-700 dark:text-indigo-300 font-semibold block">
+                {splitCount === 1 ? '단독 구매 기준 실수령액' : `${splitCount}명 균등 분배 시 1인당 세후 수령액`}
+              </span>
+              <span className="text-xl sm:text-2xl font-black text-indigo-950 dark:text-white">
+                {formatKRW(perPersonNet)}
+              </span>
+              <span className="text-xs text-indigo-600 dark:text-indigo-400 ml-2">
+                ({formatKoreanUnits(perPersonNet)})
+              </span>
+            </div>
+            {splitCount > 1 && (
+              <p className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 max-w-xs leading-relaxed">
+                * 공동구매 분배금을 증여세 없이 수령하려면 당첨금 수령 전 공동구매 약정서 및 송금 내역을 구비해야 합니다.
+              </p>
+            )}
+          </div>
+        </div>
       </div>
+
+      {/* Reference Table across Common Prize Brackets */}
+      <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-4 sm:p-8 mb-8 overflow-hidden">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+          <FileCheck className="w-6 h-6 text-green-600 dark:text-green-400" />
+          주요 당첨금액 구간별 세금 및 실수령액 일람표
+        </h2>
+        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">
+          세법 개정 기준에 따라 금액대별 공제 세액과 최종 통장 입금액(실효세율)을 미리 비교해 볼 수 있습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800 text-xs sm:text-sm">
+            <thead className="bg-gray-50 dark:bg-gray-800/60">
+              <tr>
+                <th className="px-3 sm:px-4 py-3 text-left font-bold text-gray-700 dark:text-gray-300">총 당첨금</th>
+                <th className="px-3 sm:px-4 py-3 text-right font-bold text-gray-700 dark:text-gray-300">공제 세액</th>
+                <th className="px-3 sm:px-4 py-3 text-right font-bold text-gray-700 dark:text-gray-300">실제 수령액</th>
+                <th className="px-3 sm:px-4 py-3 text-right font-bold text-gray-700 dark:text-gray-300">실효세율</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+              {referenceBrackets.map((amt) => {
+                const calc = calculateTax(amt);
+                return (
+                  <tr key={amt} className="hover:bg-gray-50/70 dark:hover:bg-gray-800/30">
+                    <td className="px-3 sm:px-4 py-2.5 font-semibold text-gray-900 dark:text-white">{formatKoreanUnits(amt)}</td>
+                    <td className="px-3 sm:px-4 py-2.5 text-right text-red-600 dark:text-red-400">-{formatKRW(calc.totalTax)}</td>
+                    <td className="px-3 sm:px-4 py-2.5 text-right font-bold text-blue-600 dark:text-blue-400">{formatKRW(calc.netAmount)}</td>
+                    <td className="px-3 sm:px-4 py-2.5 text-right text-gray-600 dark:text-gray-400">{calc.effectiveRate}%</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* Comprehensive Tax Guide & Knowledge Section */}
       <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-4 sm:p-8 space-y-6 sm:space-y-8 text-gray-700 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-8 overflow-hidden">

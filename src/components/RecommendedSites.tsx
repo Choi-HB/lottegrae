@@ -1,7 +1,14 @@
-import { ExternalLink, Camera, ShoppingBag, Target, Palette } from 'lucide-react';
+import { ExternalLink, Camera, ShoppingBag, Target, Palette, Cat } from 'lucide-react';
 
 export default function RecommendedSites() {
   const sites = [
+    {
+      name: '고양이 음성 분석실',
+      desc: 'AI 고양이 울음소리 음성 분석 및 집사 맞춤 의사소통 가이드',
+      url: 'https://yaongtrans.pages.dev/',
+      icon: <Cat className="w-6 h-6" />,
+      color: 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200 dark:border-amber-800',
+    },
     {
       name: 'AI진단 내 얼굴에 가장 어울리는 인생 컬러찾기',
       desc: 'AI 퍼스널 컬러 진단으로 나만의 인생 컬러와 어울리는 톤 찾기',
@@ -42,7 +49,7 @@ export default function RecommendedSites() {
           </span>
         </h2>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {sites.map((site, idx) => (
           <a
             key={idx}

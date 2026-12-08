@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2, Calculator, BarChart3, BookOpen, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2, Calculator, BarChart3, BookOpen, ShieldCheck, ArrowRight, Activity, BookOpenCheck, Sparkles } from 'lucide-react';
 import { cn, getNumberColor } from '../lib/utils';
+import { analyzeCombination } from '../lib/lottoAnalysis';
 import LottoAnimationModal from '../components/LottoAnimationModal';
 import AdBanner from '../components/AdBanner';
 import RecommendedSites from '../components/RecommendedSites';
+import SeoHead from '../components/SeoHead';
 import { useToast } from '../hooks/useToast';
 
 type PatternType = 'random' | 'even_odd' | 'sum_range' | 'consecutive';
@@ -23,7 +25,20 @@ export default function Home() {
   const [isSaving, setIsSaving] = useState(false);
   const [isAnimationOpen, setIsAnimationOpen] = useState(false);
   const [pendingResults, setPendingResults] = useState<number[][]>([]);
+  const [inspectNumbers, setInspectNumbers] = useState<number[]>([3, 12, 19, 27, 34, 42]);
   const { showToast } = useToast();
+
+  const toggleInspectNumber = (num: number) => {
+    if (inspectNumbers.includes(num)) {
+      setInspectNumbers((prev) => prev.filter((n) => n !== num));
+    } else {
+      if (inspectNumbers.length >= 6) {
+        showToast('조합 분석은 최대 6개 번호까지 선택 가능합니다.', 'info');
+        return;
+      }
+      setInspectNumbers((prev) => [...prev, num].sort((a, b) => a - b));
+    }
+  };
 
   const toggleNumber = (num: number, type: 'include' | 'exclude') => {
     if (type === 'include') {
@@ -134,10 +149,11 @@ export default function Home() {
 
   return (
     <div className="w-full max-w-4xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 overflow-hidden">
+      <SeoHead path="/" />
       
       <div className="text-center mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 tracking-tight">당첨을 향한 스마트한 선택</h1>
-        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">데이터 기반 분석과 다양한 패턴으로 나만의 로또 번호를 생성하세요.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 tracking-tight">로또 6/45 스마트 번호 생성 & 조합 분석기</h1>
+        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">고정수·제외수 맞춤 추출부터 AC값·총합·홀짝 비율 정밀 진단까지 한곳에서 이용하세요.</p>
       </div>
 
       <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
@@ -243,39 +259,174 @@ export default function Home() {
 
       {results.length > 0 && (
         <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
-          <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-4">생성 결과</h3>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">생성 결과 및 실시간 수학 분석</h3>
+            <span className="text-xs text-gray-500 dark:text-gray-400">각 조합의 총합 · 홀짝 · 고저 · AC값 자동 산출</span>
+          </div>
           <div className="space-y-3 sm:space-y-4">
-            {results.map((comb, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row items-center justify-between p-3 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 gap-3 w-full overflow-hidden">
-                <div className="flex flex-nowrap gap-1.5 sm:gap-2 justify-center items-center w-full sm:w-auto overflow-x-auto py-1">
-                  {(comb || []).map((num, i) => (
-                    <div
-                      key={i}
-                      className={cn(
-                        "w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xs sm:text-sm md:text-base font-bold shadow-xs shrink-0",
-                        getNumberColor(num)
-                      )}
-                    >
-                      {num}
+            {results.map((comb, idx) => {
+              const analysis = analyzeCombination(comb);
+              return (
+                <div key={idx} className="p-3 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 w-full overflow-hidden">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="flex flex-nowrap gap-1.5 sm:gap-2 justify-center items-center w-full sm:w-auto overflow-x-auto py-1">
+                      {(comb || []).map((num, i) => (
+                        <div
+                          key={i}
+                          className={cn(
+                            "w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-xs sm:text-sm md:text-base font-bold shadow-xs shrink-0",
+                            getNumberColor(num)
+                          )}
+                        >
+                          {num}
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                    <button
+                      onClick={() => saveCombination(comb)}
+                      disabled={isSaving}
+                      className="w-full sm:w-auto flex items-center justify-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-xs sm:text-sm font-medium transition-colors shrink-0"
+                    >
+                      <Save className="w-4 h-4 mr-1.5" />
+                      저장하기
+                    </button>
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t border-gray-200/60 dark:border-gray-700/60 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[11px] sm:text-xs text-gray-600 dark:text-gray-400">
+                    <span className="px-2 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-medium">
+                      총합 <strong className={analysis.isBalancedSum ? 'text-green-600 dark:text-green-400' : 'text-amber-600'}>{analysis.sum}</strong>
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-medium">
+                      홀짝 <strong className="text-gray-900 dark:text-gray-200">{analysis.oddCount}:{analysis.evenCount}</strong>
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-medium">
+                      고저 <strong className="text-gray-900 dark:text-gray-200">{analysis.lowCount}:{analysis.highCount}</strong>
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-medium">
+                      AC값 <strong className={analysis.isGoodAC ? 'text-blue-600 dark:text-blue-400' : 'text-amber-600'}>{analysis.acValue}</strong>
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-medium">
+                      연속쌍 <strong>{analysis.consecutivePairs}쌍</strong>
+                    </span>
+                  </div>
                 </div>
-                <button
-                  onClick={() => saveCombination(comb)}
-                  disabled={isSaving}
-                  className="w-full sm:w-auto flex items-center justify-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-xs sm:text-sm font-medium transition-colors shrink-0"
-                >
-                  <Save className="w-4 h-4 mr-1.5" />
-                  저장하기
-                </button>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
 
+      {/* 내 번호 직접 조합 정밀 진단기 */}
+      <section className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100 dark:border-gray-800">
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold flex items-center text-gray-900 dark:text-white">
+              <Activity className="w-5 h-5 mr-2 text-green-600 dark:text-green-400 shrink-0" />
+              <span>내 번호 6개 조합 균형 진단기</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+              직접 고른 6개 번호를 눌러 총합, AC값(산술적 복잡도), 홀짝·고저 비율 및 끝수 분포를 즉시 확인하세요.
+            </p>
+          </div>
+          <button
+            onClick={() => setInspectNumbers([])}
+            className="self-start sm:self-center text-xs px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+          >
+            선택 비우기 ({inspectNumbers.length}/6)
+          </button>
+        </div>
+
+        <div className="grid grid-cols-9 sm:grid-cols-15 gap-1 sm:gap-1.5 mb-5">
+          {Array.from({ length: 45 }, (_, i) => i + 1).map((num) => {
+            const active = inspectNumbers.includes(num);
+            return (
+              <button
+                key={`diag-${num}`}
+                onClick={() => toggleInspectNumber(num)}
+                className={cn(
+                  "aspect-square w-full rounded-full flex items-center justify-center text-xs font-bold transition-all border",
+                  active
+                    ? getNumberColor(num) + " border-transparent ring-2 ring-green-600 ring-offset-1 dark:ring-offset-gray-900 shadow-sm"
+                    : "bg-gray-50 dark:bg-gray-800/70 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                )}
+              >
+                {num}
+              </button>
+            );
+          })}
+        </div>
+
+        {inspectNumbers.length === 6 ? (
+          (() => {
+            const report = analyzeCombination(inspectNumbers);
+            return (
+              <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 border border-gray-200/80 dark:border-gray-800">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    {report.numbers.map((n) => (
+                      <span
+                        key={`rep-${n}`}
+                        className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold shadow-xs", getNumberColor(n))}
+                      >
+                        {n}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="text-xs sm:text-sm font-bold px-3 py-1 rounded-lg bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300">
+                    조합 균형 지수: {report.balanceScore} / 100점
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-center">
+                  <div className="bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-100 dark:border-gray-800">
+                    <span className="text-[11px] text-gray-500 block">번호 총합</span>
+                    <strong className="text-sm text-gray-900 dark:text-white">{report.sum}</strong>
+                    <span className={`block text-[10px] mt-0.5 ${report.isBalancedSum ? 'text-green-600' : 'text-amber-600'}`}>
+                      {report.isBalancedSum ? '표준(100~170)' : '비표준 구간'}
+                    </span>
+                  </div>
+                  <div className="bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-100 dark:border-gray-800">
+                    <span className="text-[11px] text-gray-500 block">AC값 (복잡도)</span>
+                    <strong className="text-sm text-gray-900 dark:text-white">{report.acValue}</strong>
+                    <span className={`block text-[10px] mt-0.5 ${report.isGoodAC ? 'text-green-600' : 'text-amber-600'}`}>
+                      {report.isGoodAC ? '분산 양호(7~10)' : '규칙성 강함'}
+                    </span>
+                  </div>
+                  <div className="bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-100 dark:border-gray-800">
+                    <span className="text-[11px] text-gray-500 block">홀짝 비율</span>
+                    <strong className="text-sm text-gray-900 dark:text-white">{report.oddCount} : {report.evenCount}</strong>
+                    <span className={`block text-[10px] mt-0.5 ${report.isBalancedOddEven ? 'text-green-600' : 'text-amber-600'}`}>
+                      {report.isBalancedOddEven ? '균형 비율' : '한쪽 쏠림'}
+                    </span>
+                  </div>
+                  <div className="bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-100 dark:border-gray-800">
+                    <span className="text-[11px] text-gray-500 block">고저(22기준)</span>
+                    <strong className="text-sm text-gray-900 dark:text-white">{report.lowCount} : {report.highCount}</strong>
+                    <span className={`block text-[10px] mt-0.5 ${report.isBalancedLowHigh ? 'text-green-600' : 'text-amber-600'}`}>
+                      {report.isBalancedLowHigh ? '고저 균형' : '구간 편중'}
+                    </span>
+                  </div>
+                  <div className="bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-100 dark:border-gray-800">
+                    <span className="text-[11px] text-gray-500 block">끝수 합 / 중복</span>
+                    <strong className="text-sm text-gray-900 dark:text-white">{report.lastDigitSum} / 최대 {report.sameLastDigitMax}개</strong>
+                    <span className="block text-[10px] text-gray-400 mt-0.5">동끝수 분포</span>
+                  </div>
+                  <div className="bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-100 dark:border-gray-800">
+                    <span className="text-[11px] text-gray-500 block">연속번호 쌍</span>
+                    <strong className="text-sm text-gray-900 dark:text-white">{report.consecutivePairs}쌍</strong>
+                    <span className="block text-[10px] text-gray-400 mt-0.5">연번 포함 수</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })()
+        ) : (
+          <div className="text-center py-4 bg-gray-50 dark:bg-gray-800/40 rounded-xl border border-dashed border-gray-200 dark:border-gray-700 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+            번호를 <strong>{6 - inspectNumbers.length}개</strong> 더 선택하면 실시간 수학적 균형 분석 리포트가 표시됩니다.
+          </div>
+        )}
+      </section>
+
       {/* 함께 이용하면 좋은 로또 정보 & 도구 */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         <Link
           to="/tax-calculator"
           className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-md transition-all group"
@@ -284,11 +435,11 @@ export default function Home() {
             <Calculator className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
-            <span>당첨금 계산기</span>
+            <span>당첨금 & 공동구매 계산기</span>
             <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition-colors" />
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            2026년 최신 소득세법 반영, 로또 당첨금 실수령액 및 세금 즉시 계산
+            최신 소득세법(200만 원 비과세, 22%/33% 누진세율) 반영 실수령액 및 N명 분배액 계산
           </p>
         </Link>
 
@@ -300,11 +451,27 @@ export default function Home() {
             <BarChart3 className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
-            <span>확률 & 통계 분석</span>
+            <span>확률·AC값·기대수익 분석</span>
             <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-indigo-500 transition-colors" />
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            1/8,145,060 수학 공식, 도박사의 오류 진실, 홀짝·합계 분포 차트
+            1/8,145,060 조합 공식, AC값 분포, 도박사의 오류 팩트체크 및 기대값 시뮬레이터
+          </p>
+        </Link>
+
+        <Link
+          to="/columns"
+          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md transition-all group"
+        >
+          <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <BookOpenCheck className="w-5 h-5" />
+          </div>
+          <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
+            <span>로또 데이터 심층 칼럼</span>
+            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-amber-500 transition-colors" />
+          </h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            비너스 추첨기 공정성, 인기 패턴 회피 게임이론, 1등 세무·자산관리 로드맵 수록
           </p>
         </Link>
 
@@ -316,104 +483,141 @@ export default function Home() {
             <BookOpen className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
-            <span>구매 & 수령 가이드</span>
+            <span>구매 & 수령 완벽 가이드</span>
             <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-emerald-500 transition-colors" />
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            토요일 20시 마감 시간, 1등 농협 본점 방문 수령 절차 및 1년 시효
+            토요일 20시 마감 시간, 온·오프라인 구매 비교, 농협 본점 수령 절차 및 1년 시효
           </p>
         </Link>
 
         <Link
           to="/responsible-gaming"
-          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500 hover:shadow-md transition-all group"
+          className="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500 hover:shadow-md transition-all group sm:col-span-2 lg:col-span-2"
         >
           <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-gray-900 dark:text-white text-base flex items-center justify-between">
-            <span>건전 복권 문화</span>
+            <span>건전 복권 문화 & 과몰입 예방</span>
             <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-teal-500 transition-colors" />
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            1회 10만 원 구매 한도 준수, 과몰입 자가진단 및 1336 상담 안내
+            1회 10만 원 구매 한도 준수, 복권기금 42% 사회공헌 안내, 과몰입 자가진단 체크리스트 및 무료 상담(1336)
           </p>
         </Link>
       </div>
 
-      {/* SEO 및 구글 애드센스 승인을 위한 텍스트 콘텐츠 (사이트 설명) - 대폭 확장 */}
-      <section className="mt-4 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 text-gray-600 dark:text-gray-400 space-y-6 text-sm sm:text-base leading-relaxed">
-        <header className="mb-6 border-b border-gray-100 dark:border-gray-800 pb-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">로또그래 - 무료 로또 번호 자동 생성기 완벽 활용 가이드</h2>
+      {/* 로또 6/45 조합론 백서 & 실무 레퍼런스 */}
+      <section className="mt-4 mb-8 bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 text-gray-600 dark:text-gray-400 space-y-8 text-sm sm:text-base leading-relaxed">
+        <header className="border-b border-gray-100 dark:border-gray-800 pb-4">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            로또 6/45 조합론의 원리와 합리적 번호 구성 가이드
+          </h2>
           <p className="text-gray-500 dark:text-gray-400">
-            당첨 확률을 높이는 전략적인 로또 번호 추출 방법과 통계 기반 패턴 분석을 제공합니다.
+            독립시행 확률의 원칙을 지키면서도 극단적 편향을 피하고 균형 잡힌 번호 조합을 만드는 수학적 기준을 안내합니다.
           </p>
         </header>
 
         <div>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">1. 로또그래란 무엇인가요?</h3>
-          <p>
-            <strong>로또그래</strong>는 단순한 무작위 난수 생성을 넘어, 사용자가 직접 번호 조합에 개입할 수 있는 <strong>스마트 로또 번호 자동 생성기</strong>입니다. 
-            매주 로또를 구매하시면서 어떤 번호를 선택할지 고민되신다면, 로또그래의 다양한 필터와 고정수/제외수 기능을 활용하여 나만의 최적화된 로또 조합을 만들어보세요. 
-            완전 무료로 제공되며, 구글 계정과 연동하여 나만의 특별한 번호를 클라우드에 안전하게 보관할 수 있습니다.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">2. 고정수와 제외수 설정 전략</h3>
-          <p className="mb-2">
-            전문가들이 로또 분석 시 가장 중요하게 생각하는 요소가 바로 <strong>고정수</strong>와 <strong>제외수</strong>입니다.
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">
+            1. 모든 조합의 확률은 1/8,145,060이지만 "분포"는 다릅니다
+          </h3>
+          <p className="mb-3">
+            로또 추첨은 매 회차 독립시행으로 이루어지므로 [1, 2, 3, 4, 5, 6]과 무작위로 흩어진 6개 번호의 1등 당첨 확률은 수학적으로 동일합니다. 
+            그러나 전체 8,145,060개 경우의 수를 통계적 지표로 분류하면, 대다수의 조합은 일정한 정규분포 중심 구간에 모이게 됩니다.
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong>고정수 (최대 5개):</strong> 꿈에서 본 번호나 이번 주에 무조건 나올 것 같은 강한 예감이 드는 번호가 있다면 고정수로 지정하세요. 지정된 번호는 모든 생성 결과에 반드시 포함됩니다.
+              <strong>번호 총합 (100 ~ 170 구간):</strong> 6개 숫자의 합이 평균(138) 근처인 100~170 사이에 놓이는 경우가 전체 조합 공간의 70% 이상을 차지합니다.
             </li>
             <li>
-              <strong>제외수:</strong> 최근 5주간 연속으로 출현했거나, 본인만의 분석 통계에 따라 '이번 회차에는 절대 나오지 않을 것 같다'고 판단되는 번호들을 제외수로 지정하세요. 제외수는 난수 생성 범위에서 완전히 배제되므로 불필요한 조합을 줄이는 데 핵심적인 역할을 합니다.
+              <strong>홀짝·고저 균형 (2:4 ~ 4:2):</strong> 홀수와 짝수, 저번호(1~22)와 고번호(23~45)가 한쪽으로 6:0 치우치기보다 2:4~4:2 비율을 이루는 비중이 약 80%에 달합니다.
+            </li>
+            <li>
+              <strong>AC값(산술적 복잡도 7 ~ 10):</strong> 숫자 간 차이의 다양성을 뜻하는 AC값이 7 이상인 조합은 등차수열 같은 인위적 패턴이 배제된 고른 분산 상태를 의미합니다.
+            </li>
+            <li>
+              <strong>동시 당첨자 회피 전략:</strong> 1~31번(생일·날짜)에만 몰리거나 OMR 용지 일렬 패턴으로 찍으면, 우연히 1등이 되더라도 같은 번호를 고른 수십 명과 당첨금을 나눠야 하므로 실수령액이 급감합니다.
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">3. 확률을 높이는 패턴 필터 분석</h3>
-          <p className="mb-2">
-            역대 로또 당첨 번호들을 분석해보면, 특정 패턴을 그리는 경우가 많습니다. 로또그래는 이러한 통계적 확률을 기반으로 세 가지 강력한 패턴 필터를 제공합니다.
-          </p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li>
-              <strong>홀짝 균형 (2:4 ~ 4:2 비율):</strong> 역대 로또 당첨 번호의 가장 흔한 홀짝 비율은 3:3, 2:4, 4:2 입니다. 극단적인 6:0이나 0:6 비율은 당첨 확률이 극히 낮습니다. 이 필터를 사용하면 가장 당첨 확률이 높은 홀짝 밸런스를 유지한 번호만 추출합니다.
-            </li>
-            <li>
-              <strong>합계 구간 (100 ~ 170):</strong> 6개 당첨 번호의 합을 구해보면, 주로 120에서 160 사이에 위치하는 경우가 전체의 약 70% 이상을 차지합니다. 총합이 100~170 사이인 안정적인 구간의 번호만 필터링하여 생성해줍니다.
-            </li>
-            <li>
-              <strong>연속 번호 포함:</strong> '14, 15'나 '31, 32'처럼 연속된 숫자가 포함되어 당첨되는 회차가 전체의 절반이 넘습니다. 연속된 숫자를 강제로 1쌍 이상 포함하도록 하는 유용한 패턴 필터입니다.
-            </li>
-          </ul>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">
+            2. 로또 6/45 번호대별 공식 색상 구간 및 특성
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800 text-xs sm:text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-800/60">
+                <tr>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">번호 구간</th>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">공식 색상</th>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">포함 개수</th>
+                  <th className="px-4 py-2.5 text-left font-bold text-gray-700 dark:text-gray-300">이론적 기대 비중</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">1번 ~ 10번</td>
+                  <td className="px-4 py-2.5"><span className="inline-block w-3 h-3 rounded-full bg-yellow-500 mr-1.5 align-middle" />노랑</td>
+                  <td className="px-4 py-2.5">10개</td>
+                  <td className="px-4 py-2.5">22.2% (6개 중 약 1.33개)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">11번 ~ 20번</td>
+                  <td className="px-4 py-2.5"><span className="inline-block w-3 h-3 rounded-full bg-blue-500 mr-1.5 align-middle" />파랑</td>
+                  <td className="px-4 py-2.5">10개</td>
+                  <td className="px-4 py-2.5">22.2% (6개 중 약 1.33개)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">21번 ~ 30번</td>
+                  <td className="px-4 py-2.5"><span className="inline-block w-3 h-3 rounded-full bg-red-500 mr-1.5 align-middle" />빨강</td>
+                  <td className="px-4 py-2.5">10개</td>
+                  <td className="px-4 py-2.5">22.2% (6개 중 약 1.33개)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">31번 ~ 40번</td>
+                  <td className="px-4 py-2.5"><span className="inline-block w-3 h-3 rounded-full bg-gray-500 mr-1.5 align-middle" />회색</td>
+                  <td className="px-4 py-2.5">10개</td>
+                  <td className="px-4 py-2.5">22.2% (6개 중 약 1.33개)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold">41번 ~ 45번</td>
+                  <td className="px-4 py-2.5"><span className="inline-block w-3 h-3 rounded-full bg-green-500 mr-1.5 align-middle" />초록</td>
+                  <td className="px-4 py-2.5">5개</td>
+                  <td className="px-4 py-2.5">11.1% (6개 중 약 0.67개)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">4. 로또그래 자주 묻는 질문 (FAQ)</h3>
-          <div className="space-y-4">
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 생성된 번호를 저장할 수 있나요?</strong>
-              <p className="text-sm">A. 네, 우측 상단의 구글 로그인을 진행하시면 번호 옆에 '저장하기' 버튼이 활성화됩니다. 저장된 번호는 상단 '저장된 번호' 메뉴에서 회차별로 확인할 수 있습니다.</p>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">3. 자주 묻는 질문 (FAQ)</h3>
+          <div className="space-y-3">
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 고정수와 제외수 기능은 어떻게 활용하면 좋나요?</strong>
+              <p className="text-sm">A. 본인이 꼭 포함하고 싶은 행운 번호(최대 5개)를 고정수로 지정하고, 32~45번 구간 포함이나 직전 회차 중복 배제 등 개인 기준에 따라 제외수를 설정해 맞춤형 반자동·수동 조합을 빠르게 구성할 수 있습니다.</p>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 모바일에서도 잘 작동하나요?</strong>
-              <p className="text-sm">A. 로또그래는 반응형 웹으로 제작되어 PC, 스마트폰, 태블릿 등 어떤 환경에서도 최적화된 화면과 애니메이션을 제공합니다.</p>
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 생성된 번호의 AC값은 몇 점이 이상적인가요?</strong>
+              <p className="text-sm">A. 6개 숫자의 간격이 규칙적이지 않고 고르게 퍼질수록 AC값이 높아집니다. 전체 로또 조합의 약 79%가 AC 7~10 구간에 속하므로 7 이상이면 균형 잡힌 무작위 조합으로 볼 수 있습니다.</p>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 서비스 이용 요금이 있나요?</strong>
-              <p className="text-sm">A. 완전 무료 서비스입니다. 어떠한 형태의 유료 결제나 회원 가입비도 요구하지 않습니다.</p>
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 토요일 판매 마감 시간과 온라인 구매 한도는 어떻게 되나요?</strong>
+              <p className="text-sm">A. 매주 토요일 오후 8시 00분에 판매가 마감되며 오후 8시 35분경 추첨이 진행됩니다. 오프라인 판매점은 1회 최대 10만 원, 동행복권 공식 웹사이트는 1회차당 1인 5,000원까지 구매할 수 있습니다.</p>
+            </div>
+            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
+              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 유료 회원이나 VIP 예측 번호 서비스가 있나요?</strong>
+              <p className="text-sm">A. 로또그래는 100% 무료로 운영되며 유료 결제나 당첨 보장 VIP 서비스 등을 일절 운영하지 않습니다. 로또는 독립시행이므로 유료 당첨 예측 사이트를 주의하시기 바랍니다.</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+        <div className="pt-6 border-t border-gray-100 dark:border-gray-800">
           <p className="text-xs text-gray-500 dark:text-gray-500 leading-normal">
-            * 면책 조항: 본 '로또그래' 서비스에서 제공하는 번호 조합은 통계적 확률과 수학적 난수 알고리즘에 기반한 결과물일 뿐, 로또 1등 당첨을 어떠한 경우에도 절대적으로 보장하지 않습니다. 
-            생성된 번호를 구매하는 것은 전적으로 사용자의 본인 판단과 책임 하에 이루어져야 합니다. 과도한 복권 구매를 지양하시고, 일주일의 소소한 즐거움과 건전한 레저 활동으로만 즐기시길 권장합니다.
+            * 면책 조항: 본 서비스는 기획재정부 복권위원회 및 동행복권(주)과 무관한 독립 무료 정보 플랫폼입니다. 생성 결과 및 통계 데이터는 수학적 참고 자료일 뿐 실제 당첨을 보장하지 않으며, 건전한 여가 범위 내에서 이용해 주시기 바랍니다.
           </p>
         </div>
       </section>

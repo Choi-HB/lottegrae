@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { Dices, Check, X, RotateCcw, Save, Trash2, Settings2, Calculator, BarChart3, BookOpen, ShieldCheck, ArrowRight, Activity, BookOpenCheck, Sparkles } from 'lucide-react';
+import { Dices, RotateCcw, Save, Settings2, Calculator, BarChart3, BookOpen, ShieldCheck, ArrowRight, Activity, BookOpenCheck, Minus, Plus, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn, getNumberColor } from '../lib/utils';
 import { analyzeCombination } from '../lib/lottoAnalysis';
 import LottoAnimationModal from '../components/LottoAnimationModal';
 import AdBanner from '../components/AdBanner';
 import RecommendedSites from '../components/RecommendedSites';
 import SeoHead from '../components/SeoHead';
+import ShareActions from '../components/ShareActions';
 import { useToast } from '../hooks/useToast';
 
 type PatternType = 'random' | 'even_odd' | 'sum_range' | 'consecutive';
@@ -26,7 +27,17 @@ export default function Home() {
   const [isAnimationOpen, setIsAnimationOpen] = useState(false);
   const [pendingResults, setPendingResults] = useState<number[][]>([]);
   const [inspectNumbers, setInspectNumbers] = useState<number[]>([3, 12, 19, 27, 34, 42]);
+  const [showNumberFilters, setShowNumberFilters] = useState(true);
   const { showToast } = useToast();
+
+  const adjustGameCount = (delta: number) => {
+    setGeneratedCount((prev) => Math.min(10, Math.max(1, prev + delta)));
+  };
+
+  const resultsShareText =
+    results.length > 0
+      ? `[로또그래 추천 번호]\n${results.map((comb, i) => `${i + 1}게임: ${comb.join(', ')}`).join('\n')}`
+      : '로또그래에서 무료 로또 번호 생성과 AC값·당첨금 계산을 이용해 보세요!';
 
   const toggleInspectNumber = (num: number) => {
     if (inspectNumbers.includes(num)) {
@@ -148,120 +159,148 @@ export default function Home() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 overflow-hidden">
+    <div className="w-full max-w-4xl mx-auto py-4 sm:py-8 px-3.5 sm:px-6 overflow-hidden">
       <SeoHead path="/" />
       
-      <div className="text-center mb-6 sm:mb-8">
-        <h1 className="text-[19px] sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 tracking-tight">로또 6/45 번호 생성 & 조합 분석기</h1>
-        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">고정수·제외수 맞춤 추출부터 AC값·총합·홀짝 비율 정밀 진단까지 한곳에서 이용하세요.</p>
-      </div>
-
-      <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
-        <div className="flex items-center justify-between mb-5 sm:mb-6">
-          <h2 className="text-lg sm:text-xl font-bold flex items-center text-gray-900 dark:text-white">
-            <Settings2 className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400 shrink-0" />
-            <span>생성 옵션 설정</span>
-          </h2>
-          <button onClick={resetSelection} className="text-xs sm:text-sm flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
-            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1" />
-            초기화
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          <div>
-            <div className="flex justify-between items-end mb-2.5 sm:mb-3">
-              <label className="block text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">고정수 포함 (최대 5개)</label>
-              <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">{included.length}개 선택됨</span>
-            </div>
-            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1 sm:gap-1.5 sm:gap-2">
-              {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
-                <button
-                  key={`inc-${num}`}
-                  onClick={() => toggleNumber(num, 'include')}
-                  disabled={excluded.includes(num)}
-                  className={cn(
-                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-xs border",
-                    included.includes(num)
-                      ? getNumberColor(num) + ' border-transparent ring-2 ring-blue-500 ring-offset-1 dark:ring-offset-gray-900 shadow-md'
-                      : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
-                  )}
-                >
-                  {num}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex justify-between items-end mb-2.5 sm:mb-3">
-              <label className="block text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">제외수 설정</label>
-              <span className="text-xs text-red-600 dark:text-red-400 font-medium">{excluded.length}개 선택됨</span>
-            </div>
-            <div className="grid grid-cols-7 sm:grid-cols-9 gap-1 sm:gap-1.5 sm:gap-2">
-              {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
-                <button
-                  key={`exc-${num}`}
-                  onClick={() => toggleNumber(num, 'exclude')}
-                  disabled={included.includes(num)}
-                  className={cn(
-                    "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-xs border",
-                    excluded.includes(num)
-                      ? getNumberColor(num) + " border-transparent ring-2 ring-red-500 ring-offset-1 dark:ring-offset-gray-900 opacity-80 shadow-md"
-                      : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
-                  )}
-                >
-                  {num}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          <div className="grid grid-cols-2 sm:flex sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <div className="flex-1 sm:w-44">
-              <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">패턴 설정</label>
-              <select
-                value={pattern}
-                onChange={(e) => setPattern(e.target.value as PatternType)}
-                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-xs sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 sm:p-2.5"
-              >
-                <option value="random">완전 랜덤</option>
-                <option value="even_odd">홀짝 균형 (2:4 ~ 4:2)</option>
-                <option value="sum_range">합계 구간 (100 ~ 170)</option>
-                <option value="consecutive">연속 번호 포함</option>
-              </select>
-            </div>
-            <div className="flex-1 sm:w-28">
-              <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">생성 개수</label>
-              <select
-                value={generatedCount}
-                onChange={(e) => setGeneratedCount(Number(e.target.value))}
-                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-xs sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 sm:p-2.5"
-              >
-                {[1, 5, 10].map(n => (
-                  <option key={n} value={n}>{n}개</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          
-          <button
-            onClick={generateLotto}
-            className="w-full sm:w-auto flex items-center justify-center px-6 sm:px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors shadow-sm"
-          >
-            <Dices className="w-5 h-5 mr-2 shrink-0" />
-            <span>번호 생성하기</span>
-          </button>
+      {/* Decorative Emerald Hero Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 via-green-700 to-teal-700 text-white p-4 sm:p-6 mb-5 shadow-md border border-emerald-600/40">
+        <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10 blur-xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-10 w-40 h-40 rounded-full bg-emerald-300/10 blur-xl" />
+        <div className="relative text-center">
+          <h1 className="text-[18px] sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-xs">
+            로또 6/45 번호 생성 &amp; 조합 분석기
+          </h1>
+          <p className="text-xs sm:text-sm text-emerald-100 mt-1.5 leading-relaxed">
+            고정수·제외수 맞춤 추출부터 AC값·총합·홀짝 비율 정밀 진단까지 한곳에서 이용하세요.
+          </p>
         </div>
       </div>
 
+      {/* Top Quick Generator Card (Always Immediately Visible) */}
+      <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-5 mb-5 overflow-hidden">
+        <div className="flex flex-col gap-4">
+          {/* Quick Game Count + Pattern Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+            {/* Easy Game Count Adjuster */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-bold text-gray-700 dark:text-gray-300">
+                  생성 게임 수 간편 조절
+                </label>
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md">
+                  {generatedCount}게임 (₩{(generatedCount * 1000).toLocaleString('ko-KR')})
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center bg-gray-100 dark:bg-gray-800 rounded-xl p-1 border border-gray-200 dark:border-gray-700">
+                  <button
+                    type="button"
+                    onClick={() => adjustGameCount(-1)}
+                    disabled={generatedCount <= 1}
+                    aria-label="게임 수 줄이기"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50 disabled:opacity-40 transition-colors"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="w-10 text-center font-extrabold text-sm text-gray-900 dark:text-white">
+                    {generatedCount}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => adjustGameCount(1)}
+                    disabled={generatedCount >= 10}
+                    aria-label="게임 수 늘리기"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50 disabled:opacity-40 transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-4 gap-1 flex-1">
+                  {[1, 3, 5, 10].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setGeneratedCount(n)}
+                      className={cn(
+                        'py-2 rounded-xl text-xs font-bold border transition-all',
+                        generatedCount === n
+                          ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
+                          : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-emerald-500'
+                      )}
+                    >
+                      {n}개
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Pattern Filter + Primary Generate CTA */}
+            <div className="flex flex-col sm:flex-row gap-2.5 sm:items-end">
+              <div className="flex-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">
+                  패턴 필터
+                </label>
+                <select
+                  value={pattern}
+                  onChange={(e) => setPattern(e.target.value as PatternType)}
+                  className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-xs sm:text-sm font-medium rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block p-2.5"
+                >
+                  <option value="random">완전 랜덤</option>
+                  <option value="even_odd">홀짝 균형 (2:4 ~ 4:2)</option>
+                  <option value="sum_range">합계 구간 (100 ~ 170)</option>
+                  <option value="consecutive">연속 번호 포함</option>
+                </select>
+              </div>
+              <button
+                onClick={generateLotto}
+                className="w-full sm:w-auto flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold rounded-xl transition-all shadow-md hover:shadow-lg shrink-0"
+              >
+                <Dices className="w-5 h-5 mr-2 shrink-0" />
+                <span>번호 생성하기</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Active Constraints Summary + SNS Site Share */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-gray-100 dark:border-gray-800">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+              <span>고정수 <strong className="text-blue-600 dark:text-blue-400">{included.length}개</strong></span>
+              <span>•</span>
+              <span>제외수 <strong className="text-red-600 dark:text-red-400">{excluded.length}개</strong></span>
+              {(included.length > 0 || excluded.length > 0) && (
+                <button
+                  type="button"
+                  onClick={resetSelection}
+                  className="inline-flex items-center text-xs text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 underline ml-1"
+                >
+                  <RotateCcw className="w-3 h-3 mr-0.5" />
+                  선택 초기화
+                </button>
+              )}
+            </div>
+            <ShareActions text={resultsShareText} compact />
+          </div>
+        </div>
+      </div>
+
+      {/* Generated Results (Appears Immediately Above Fixed/Excluded Grids) */}
       {results.length > 0 && (
-        <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">생성 결과 및 실시간 수학 분석</h3>
-            <span className="text-xs text-gray-500 dark:text-gray-400">각 조합의 총합 · 홀짝 · 고저 · AC값 자동 산출</span>
+        <div className="bg-white dark:bg-gray-900 shadow-sm border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100 dark:border-gray-800">
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                생성 결과 ({results.length}게임) 및 실시간 수학 분석
+              </h3>
+              <span className="text-xs text-gray-500 dark:text-gray-400">
+                각 조합의 총합 · 홀짝 · 고저 · AC값 자동 산출
+              </span>
+            </div>
+            <ShareActions
+              title="로또그래 추천 번호 조합"
+              text={resultsShareText}
+            />
           </div>
           <div className="space-y-3 sm:space-y-4">
             {results.map((comb, idx) => {
@@ -270,6 +309,7 @@ export default function Home() {
                 <div key={idx} className="p-3 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 w-full overflow-hidden">
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="flex flex-nowrap gap-1.5 sm:gap-2 justify-center items-center w-full sm:w-auto overflow-x-auto py-1">
+                      <span className="text-xs font-bold text-gray-400 mr-1 shrink-0">{idx + 1}</span>
                       {(comb || []).map((num, i) => (
                         <div
                           key={i}
@@ -314,6 +354,81 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* Fixed / Excluded Number Selection Card */}
+      <div className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <button
+            type="button"
+            onClick={() => setShowNumberFilters((prev) => !prev)}
+            className="flex items-center text-left text-base sm:text-lg font-bold text-gray-900 dark:text-white"
+          >
+            <Settings2 className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400 shrink-0" />
+            <span>고정수 · 제외수 세부 설정</span>
+            {showNumberFilters ? (
+              <ChevronUp className="w-4 h-4 ml-1.5 text-gray-400" />
+            ) : (
+              <ChevronDown className="w-4 h-4 ml-1.5 text-gray-400" />
+            )}
+          </button>
+          <button onClick={resetSelection} className="text-xs sm:text-sm flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors shrink-0">
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1" />
+            초기화
+          </button>
+        </div>
+
+        {showNumberFilters && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-2 border-t border-gray-100 dark:border-gray-800">
+            <div>
+              <div className="flex justify-between items-end mb-2.5 sm:mb-3">
+                <label className="block text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">고정수 포함 (최대 5개)</label>
+                <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">{included.length}개 선택됨</span>
+              </div>
+              <div className="grid grid-cols-7 sm:grid-cols-9 gap-1 sm:gap-1.5">
+                {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
+                  <button
+                    key={`inc-${num}`}
+                    onClick={() => toggleNumber(num, 'include')}
+                    disabled={excluded.includes(num)}
+                    className={cn(
+                      "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-xs border",
+                      included.includes(num)
+                        ? getNumberColor(num) + ' border-transparent ring-2 ring-blue-500 ring-offset-1 dark:ring-offset-gray-900 shadow-md'
+                        : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
+                    )}
+                  >
+                    {num}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-end mb-2.5 sm:mb-3">
+                <label className="block text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">제외수 설정</label>
+                <span className="text-xs text-red-600 dark:text-red-400 font-medium">{excluded.length}개 선택됨</span>
+              </div>
+              <div className="grid grid-cols-7 sm:grid-cols-9 gap-1 sm:gap-1.5">
+                {Array.from({ length: 45 }, (_, i) => i + 1).map(num => (
+                  <button
+                    key={`exc-${num}`}
+                    onClick={() => toggleNumber(num, 'exclude')}
+                    disabled={included.includes(num)}
+                    className={cn(
+                      "aspect-square w-full rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-all shadow-xs border",
+                      excluded.includes(num)
+                        ? getNumberColor(num) + " border-transparent ring-2 ring-red-500 ring-offset-1 dark:ring-offset-gray-900 opacity-80 shadow-md"
+                        : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
+                    )}
+                  >
+                    {num}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* 내 번호 직접 조합 정밀 진단기 */}
       <section className="bg-white dark:bg-gray-900 shadow-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">

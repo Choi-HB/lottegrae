@@ -52,7 +52,7 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     ogDescription: '고정수·제외수 맞춤 번호 생성, 조합 AC값·합계 실시간 분석, 당첨금 계산기, 확률 통계 및 구매 가이드',
     bodyHtml: `
       <main style="max-width:56rem;margin:0 auto;padding:2rem 1rem;line-height:1.7;color:#1f2937;">
-        <h1 style="font-size:1.875rem;font-weight:800;margin-bottom:0.75rem;">로또 6/45 스마트 번호 생성 &amp; 조합 분석기</h1>
+        <h1 style="font-size:1.875rem;font-weight:800;margin-bottom:0.75rem;">로또 6/45 번호 생성 &amp; 조합 분석기</h1>
         <p>로또그래는 고정수·제외수 맞춤 추출 기능과 조합별 총합, 홀짝 비율, 고저 비율, AC값(산술적 복잡도) 실시간 정밀 진단 도구를 완전 무료로 제공합니다.</p>
         <section>
           <h2>1. 로또 6/45 조합론과 균형 분포의 원리</h2>

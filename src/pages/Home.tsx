@@ -152,7 +152,7 @@ export default function Home() {
       <SeoHead path="/" />
       
       <div className="text-center mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 tracking-tight">로또 6/45 스마트 번호 생성 & 조합 분석기</h1>
+        <h1 className="text-[19px] sm:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 tracking-tight">로또 6/45 번호 생성 & 조합 분석기</h1>
         <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">고정수·제외수 맞춤 추출부터 AC값·총합·홀짝 비율 정밀 진단까지 한곳에서 이용하세요.</p>
       </div>
 

@@ -16,6 +16,7 @@ import TaxCalculator from './pages/TaxCalculator';
 import Statistics from './pages/Statistics';
 import ResponsibleGaming from './pages/ResponsibleGaming';
 import Columns from './pages/Columns';
+import Faq from './pages/Faq';
 import Toast from './components/Toast';
 import MobileBottomNav from './components/MobileBottomNav';
 
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/columns" element={<Columns />} />
             <Route path="/guide" element={<Guide />} />
+            <Route path="/faq" element={<Faq />} />
             <Route path="/responsible-gaming" element={<ResponsibleGaming />} />
             <Route path="/about" element={<About />} />
             <Route path="/my-numbers" element={<MyNumbers />} />

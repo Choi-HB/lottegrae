@@ -6,6 +6,7 @@ import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Dices, RotateCcw, Save, Settings2, Calculator, BarChart3, BookOpen, ShieldCheck, ArrowRight, Activity, BookOpenCheck, Minus, Plus, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn, getNumberColor } from '../lib/utils';
 import { analyzeCombination } from '../lib/lottoAnalysis';
+import { HOME_FAQ, ALL_FAQ } from '../lib/faqData';
 import LottoAnimationModal from '../components/LottoAnimationModal';
 import AdBanner from '../components/AdBanner';
 import RecommendedSites from '../components/RecommendedSites';
@@ -285,9 +286,9 @@ export default function Home() {
         <div className="bg-white dark:bg-gray-900 shadow-sm border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100 dark:border-gray-800">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                 생성 결과 ({results.length}게임) 및 실시간 수학 분석
-              </h3>
+              </h2>
               <span className="text-xs text-gray-500 dark:text-gray-400">
                 각 조합의 총합 · 홀짝 · 고저 · AC값 자동 산출
               </span>
@@ -536,6 +537,7 @@ export default function Home() {
       </section>
 
       {/* 함께 이용하면 좋은 로또 정보 & 도구 */}
+      <h2 className="sr-only">함께 이용하면 좋은 로또 정보 &amp; 도구</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         <Link
           to="/tax-calculator"
@@ -639,13 +641,13 @@ export default function Home() {
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong>번호 총합 (100 ~ 170 구간):</strong> 6개 숫자의 합이 평균(138) 근처인 100~170 사이에 놓이는 경우가 전체 조합 공간의 70% 이상을 차지합니다.
+              <strong>번호 총합 (100 ~ 170 구간):</strong> 6개 숫자의 합이 평균(138) 근처인 100~170 사이에 놓이는 경우가 전체 8,145,060개 조합 중 약 75.5%를 차지합니다.
             </li>
             <li>
-              <strong>홀짝·고저 균형 (2:4 ~ 4:2):</strong> 홀수와 짝수, 저번호(1~22)와 고번호(23~45)가 한쪽으로 6:0 치우치기보다 2:4~4:2 비율을 이루는 비중이 약 80%에 달합니다.
+              <strong>홀짝·고저 균형 (2:4 ~ 4:2):</strong> 홀수와 짝수, 저번호(1~22)와 고번호(23~45)가 한쪽으로 6:0 치우치기보다 2:4~4:2 비율을 이루는 비중이 각각 약 81.3%에 달합니다.
             </li>
             <li>
-              <strong>AC값(산술적 복잡도 7 ~ 10):</strong> 숫자 간 차이의 다양성을 뜻하는 AC값이 7 이상인 조합은 등차수열 같은 인위적 패턴이 배제된 고른 분산 상태를 의미합니다.
+              <strong>AC값(산술적 복잡도 7 ~ 10):</strong> 숫자 간 차이의 다양성을 뜻하는 AC값이 7~10인 조합은 전체 8,145,060개 조합의 정확히 85.24%(6,943,080개)를 차지하며, 등차수열 같은 인위적 패턴이 배제된 고른 분산 상태를 의미합니다.
             </li>
             <li>
               <strong>동시 당첨자 회피 전략:</strong> 1~31번(생일·날짜)에만 몰리거나 OMR 용지 일렬 패턴으로 찍으면, 우연히 1등이 되더라도 같은 번호를 고른 수십 명과 당첨금을 나눠야 하므로 실수령액이 급감합니다.
@@ -706,22 +708,21 @@ export default function Home() {
         <div>
           <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">3. 자주 묻는 질문 (FAQ)</h3>
           <div className="space-y-3">
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 고정수와 제외수 기능은 어떻게 활용하면 좋나요?</strong>
-              <p className="text-sm">A. 본인이 꼭 포함하고 싶은 행운 번호(최대 5개)를 고정수로 지정하고, 32~45번 구간 포함이나 직전 회차 중복 배제 등 개인 기준에 따라 제외수를 설정해 맞춤형 반자동·수동 조합을 빠르게 구성할 수 있습니다.</p>
-            </div>
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 생성된 번호의 AC값은 몇 점이 이상적인가요?</strong>
-              <p className="text-sm">A. 6개 숫자의 간격이 규칙적이지 않고 고르게 퍼질수록 AC값이 높아집니다. 전체 로또 조합의 약 79%가 AC 7~10 구간에 속하므로 7 이상이면 균형 잡힌 무작위 조합으로 볼 수 있습니다.</p>
-            </div>
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 토요일 판매 마감 시간과 온라인 구매 한도는 어떻게 되나요?</strong>
-              <p className="text-sm">A. 매주 토요일 오후 8시 00분에 판매가 마감되며 오후 8시 35분경 추첨이 진행됩니다. 오프라인 판매점은 1회 최대 10만 원, 동행복권 공식 웹사이트는 1회차당 1인 5,000원까지 구매할 수 있습니다.</p>
-            </div>
-            <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-              <strong className="block text-gray-800 dark:text-gray-200 mb-1">Q. 유료 회원이나 VIP 예측 번호 서비스가 있나요?</strong>
-              <p className="text-sm">A. 로또그래는 100% 무료로 운영되며 유료 결제나 당첨 보장 VIP 서비스 등을 일절 운영하지 않습니다. 로또는 독립시행이므로 유료 당첨 예측 사이트를 주의하시기 바랍니다.</p>
-            </div>
+            {HOME_FAQ.map((item, idx) => (
+              <div key={idx} className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
+                <h4 className="block text-sm sm:text-base font-bold text-gray-800 dark:text-gray-200 mb-1">Q. {item.question}</h4>
+                <p className="text-sm">A. {item.answer}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 text-right">
+            <Link
+              to="/faq"
+              className="inline-flex items-center text-xs sm:text-sm font-semibold text-green-700 dark:text-green-400 hover:underline"
+            >
+              자주 묻는 질문 전체 보기 ({ALL_FAQ.length}문항)
+              <ArrowRight className="w-4 h-4 ml-1" />
+            </Link>
           </div>
         </div>
 

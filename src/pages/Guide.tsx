@@ -1,6 +1,7 @@
-import { BookOpen, MapPin, Clock, Trophy, AlertCircle, CheckCircle, FileText, Building2, Smartphone } from 'lucide-react';
+import { BookOpen, MapPin, Clock, Trophy, AlertCircle, CheckCircle, FileText, Building2, Smartphone, HelpCircle } from 'lucide-react';
 import AdBanner from '../components/AdBanner';
 import SeoHead from '../components/SeoHead';
+import { GUIDE_FAQ } from '../lib/faqData';
 
 export default function Guide() {
   return (
@@ -268,6 +269,22 @@ export default function Guide() {
             <p className="text-gray-600 dark:text-gray-400">
               종이 복권 상단 우측의 QR코드를 스마트폰 카메라로 스캔하면 동행복권 공식 당첨 확인 페이지로 연결됩니다. 단, 공식 도메인(<code>dhlottery.co.kr</code>)이 맞는지 확인하고, QR 확인 후에도 4·5등 교환 전 실물 복권을 훼손하지 않도록 주의하세요.
             </p>
+          </div>
+        </section>
+
+        {/* Section 7: FAQ */}
+        <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <HelpCircle className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            7. 로또 6/45 구매·수령 자주 묻는 질문 (FAQ)
+          </h2>
+          <div className="space-y-3">
+            {GUIDE_FAQ.map((item, idx) => (
+              <div key={idx} className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+                <h3 className="text-sm sm:text-base font-bold text-gray-800 dark:text-gray-200 mb-1.5">Q. {item.question}</h3>
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">A. {item.answer}</p>
+              </div>
+            ))}
           </div>
         </section>
 

@@ -73,6 +73,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/faq" className="text-gray-600 dark:text-gray-400 hover:text-green-700 dark:hover:text-green-400 transition-colors">
+                  로또 자주 묻는 질문 (FAQ)
+                </Link>
+              </li>
+              <li>
                 <Link to="/responsible-gaming" className="text-gray-600 dark:text-gray-400 hover:text-green-700 dark:hover:text-green-400 transition-colors">
                   건전 복권 문화 & 과몰입 예방
                 </Link>

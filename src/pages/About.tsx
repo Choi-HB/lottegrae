@@ -62,7 +62,7 @@ export default function About() {
             <div className="border-l-4 border-green-500 pl-4 py-1">
               <h3 className="font-bold text-gray-900 dark:text-white text-base">스마트 번호 자동 생성 엔진</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                사용자가 선호하는 번호(고정수)와 제외하고 싶은 번호(제외수)를 자유롭게 지정할 수 있으며, 홀짝 균형(2:4 ~ 4:2), 합계 구간(100 ~ 170), 연속 번호 필터 등 통계적으로 가장 출현 빈도가 높은 조합을 엄선하여 추천합니다.
+                사용자가 선호하는 번호(고정수)와 제외하고 싶은 번호(제외수)를 자유롭게 지정할 수 있으며, 홀짝 균형(2:4 ~ 4:2), 합계 구간(100 ~ 170), 연속 번호 필터 등 전체 조합 분포의 중심 구간에 해당하는 균형 잡힌 조합을 구성할 수 있도록 돕습니다.
               </p>
             </div>
             <div className="border-l-4 border-blue-500 pl-4 py-1">
@@ -74,7 +74,7 @@ export default function About() {
             <div className="border-l-4 border-purple-500 pl-4 py-1">
               <h3 className="font-bold text-gray-900 dark:text-white text-base">수학적 확률 및 통계 심층 리포트</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                1/8,145,060이라는 수학적 확률의 의미, 대수의 법칙과 도박사의 오류 팩트 체크, 번호대별 색상 분포 및 역사적 통계 데이터를 시각화 차트와 함께 알기 쉽게 해설합니다.
+                1/8,145,060이라는 수학적 확률의 의미, 독립시행과 도박사의 오류 팩트 체크, 번호대별 색상 분포 및 전체 8,145,060개 조합의 통계 데이터를 시각화 차트와 함께 알기 쉽게 해설합니다.
               </p>
             </div>
             <div className="border-l-4 border-amber-500 pl-4 py-1">

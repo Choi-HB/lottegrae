@@ -7,38 +7,38 @@ import SeoHead from '../components/SeoHead';
 export default function Statistics() {
   const [estFirstPrize, setEstFirstPrize] = useState<number>(2000000000);
 
-  // Odd/Even distribution data
+  // Odd/Even distribution data — exact counts over all 8,145,060 combinations (23 odd, 22 even)
   const oddEvenData = [
-    { ratio: '0:6', percent: 1.2, count: '1.2%' },
-    { ratio: '1:5', percent: 9.3, count: '9.3%' },
-    { ratio: '2:4', percent: 24.1, count: '24.1%' },
-    { ratio: '3:3', percent: 32.8, count: '32.8%' },
-    { ratio: '4:2', percent: 23.9, count: '23.9%' },
-    { ratio: '5:1', percent: 7.5, count: '7.5%' },
-    { ratio: '6:0', percent: 1.2, count: '1.2%' },
+    { ratio: '0:6', percent: 0.92, count: '0.92%' },
+    { ratio: '1:5', percent: 7.44, count: '7.44%' },
+    { ratio: '2:4', percent: 22.72, count: '22.72%' },
+    { ratio: '3:3', percent: 33.48, count: '33.48%' },
+    { ratio: '4:2', percent: 25.11, count: '25.11%' },
+    { ratio: '5:1', percent: 9.09, count: '9.09%' },
+    { ratio: '6:0', percent: 1.24, count: '1.24%' },
   ];
 
-  // Sum range distribution data
+  // Sum range distribution data — exact counts over all 8,145,060 combinations
   const sumData = [
-    { range: '~80', percent: 2.1 },
-    { range: '81~100', percent: 8.4 },
-    { range: '101~120', percent: 19.3 },
-    { range: '121~140', percent: 27.5 },
-    { range: '141~160', percent: 23.2 },
-    { range: '161~180', percent: 13.1 },
-    { range: '181~200', percent: 4.8 },
-    { range: '201~', percent: 1.6 },
+    { range: '~80', percent: 2.67 },
+    { range: '81~100', percent: 8.16 },
+    { range: '101~120', percent: 17.58 },
+    { range: '121~140', percent: 24.83 },
+    { range: '141~160', percent: 23.65 },
+    { range: '161~180', percent: 15.13 },
+    { range: '181~200', percent: 6.26 },
+    { range: '201~', percent: 1.72 },
   ];
 
-  // AC value combinatorial distribution across 8,145,060 combinations
+  // AC value combinatorial distribution — exact counts over all 8,145,060 combinations
   const acDistData = [
-    { ac: 'AC 0~4', percent: 2.8 },
-    { ac: 'AC 5', percent: 6.1 },
-    { ac: 'AC 6', percent: 12.1 },
-    { ac: 'AC 7', percent: 19.8 },
-    { ac: 'AC 8', percent: 26.4 },
-    { ac: 'AC 9', percent: 20.7 },
-    { ac: 'AC 10', percent: 12.1 },
+    { ac: 'AC 0~4', percent: 1.7 },
+    { ac: 'AC 5', percent: 2.95 },
+    { ac: 'AC 6', percent: 10.11 },
+    { ac: 'AC 7', percent: 14.1 },
+    { ac: 'AC 8', percent: 32.85 },
+    { ac: 'AC 9', percent: 19.76 },
+    { ac: 'AC 10', percent: 18.54 },
   ];
 
   // Expected value calculation per 1,000 KRW ticket (gross)
@@ -158,20 +158,20 @@ export default function Statistics() {
         <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
             <TrendingUp className="w-6 h-6 text-green-600 dark:text-green-400" />
-            3. 역대 당첨 패턴 통계 분포 차트
+            3. 로또 6/45 조합 분포 통계 차트
           </h2>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-            모든 번호 조합은 수학적으로 동일한 확률을 갖지만, <strong>조합의 형태(홀짝 비율, 숫자 합계)</strong>로 분류하면 명확한 정규분포(Bell Curve)를 형성합니다. 로또그래는 바로 이 정규분포의 중심 구간을 추출하도록 필터를 설계했습니다.
+            모든 번호 조합은 수학적으로 동일한 확률을 갖지만, <strong>조합의 형태(홀짝 비율, 숫자 합계)</strong>로 분류하면 명확한 정규분포(Bell Curve)를 형성합니다. 아래 수치는 전체 8,145,060개 조합을 전수 계산한 정확한 이론 분포입니다. 로또그래는 바로 이 정규분포의 중심 구간을 추출하도록 필터를 설계했습니다.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Odd/Even Chart */}
             <div className="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
               <h3 className="font-bold text-gray-900 dark:text-white text-sm mb-1 text-center">
-                홀수:짝수 출현 비율 통계 (%)
+                홀수:짝수 조합 분포 (%)
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 text-center mb-4">
-                2:4, 3:3, 4:2 세 구간이 전체의 80.8% 점유
+                2:4, 3:3, 4:2 세 구간이 전체의 81.3% 점유
               </p>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
@@ -179,7 +179,7 @@ export default function Statistics() {
                     <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                     <XAxis dataKey="ratio" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip formatter={(value: any) => [`${value}%`, '출현율']} />
+                    <Tooltip formatter={(value: any) => [`${value}%`, '조합 비중']} />
                     <Bar dataKey="percent" fill="#3B82F6" radius={[4, 4, 0, 0]}>
                       {oddEvenData.map((entry, index) => (
                         <Cell
@@ -196,10 +196,10 @@ export default function Statistics() {
             {/* Sum Range Chart */}
             <div className="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
               <h3 className="font-bold text-gray-900 dark:text-white text-sm mb-1 text-center">
-                6개 당첨 번호 총합 구간 통계 (%)
+                6개 번호 총합 구간 조합 분포 (%)
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 text-center mb-4">
-                100~170 사이 구간이 전체 당첨의 73% 이상 집중
+                101~160 구간이 66.1%, 100~170 구간은 75.5% 집중
               </p>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
@@ -207,7 +207,7 @@ export default function Statistics() {
                     <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                     <XAxis dataKey="range" tick={{ fontSize: 10 }} />
                     <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip formatter={(value: any) => [`${value}%`, '출현율']} />
+                    <Tooltip formatter={(value: any) => [`${value}%`, '조합 비중']} />
                     <Bar dataKey="percent" fill="#10B981" radius={[4, 4, 0, 0]}>
                       {sumData.map((entry, index) => (
                         <Cell
@@ -230,8 +230,123 @@ export default function Statistics() {
             4. AC값(산술적 복잡도) 조합론 분포
           </h2>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-            6개의 번호 쌍이 만드는 15개 차이값 중 서로 다른 값의 개수에서 5를 뺀 지표가 <strong>AC값(0~10)</strong>입니다. 전체 8,145,060개 조합 가운데 <strong>AC 7~10 구간이 약 79%</strong>를 차지합니다.
+            6개의 번호 쌍이 만드는 15개 차이값 중 서로 다른 값의 개수에서 5를 뺀 지표가 <strong>AC값(0~10)</strong>입니다. 전체 8,145,060개 조합을 전수 계산하면 <strong>AC 7~10 구간이 정확히 85.24%</strong>(6,943,080개 조합, AC 8이 약 32.85%로 최다)를 차지합니다.
           </p>
+
+          {/* AC값 계산 예시로 쉽게 이해하기 */}
+          <div className="mb-6 rounded-xl border border-purple-200 dark:border-purple-900/50 bg-purple-50/40 dark:bg-purple-950/20 p-4 sm:p-6">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2">
+              AC값 계산 예시로 쉽게 이해하기
+            </h3>
+            <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+              AC값은 <strong>“6개 번호로 만드는 15쌍의 차이를 세고, 5를 빼는”</strong> 단순한 계산입니다. 아래 세 단계만 따라가면 누구나 직접 계산할 수 있습니다.
+            </p>
+
+            {/* Step 1 */}
+            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 mb-3">
+              <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1">
+                ① 왜 15쌍일까요? (5 + 4 + 3 + 2 + 1 = 15)
+              </h4>
+              <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                6개 번호 중 2개를 골라 짝을 짓는 방법(6C2)은 <strong>5 + 4 + 3 + 2 + 1 = 15쌍</strong>입니다.
+                가장 작은 번호는 나머지 5개와 5쌍, 두 번째 번호는 그보다 큰 4개와 4쌍, 세 번째는 3쌍, 네 번째는 2쌍, 다섯 번째는 1쌍을 만들기 때문입니다.
+              </p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 mb-3">
+              <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1">
+                ② 왜 5를 뺄까요? (점수 범위 0~10)
+              </h4>
+              <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                가장 큰 번호에서 나머지 5개 번호를 각각 빼면 <strong>서로 다른 5개의 차이</strong>가 무조건 생깁니다(예: 35−1=34, 35−3=32, 35−7=28, 35−12=23, 35−20=15).
+                따라서 서로 다른 차이값의 개수 D는 항상 5 이상이고, 여기서 5를 빼면 최소값이 0이 됩니다. 반대로 15쌍의 차이가 모두 다르면 D = 15가 되어 <strong>15 − 5 = 10</strong>이 최댓값이 됩니다.
+              </p>
+              <div className="mt-2 bg-gray-50 dark:bg-gray-800/60 rounded-lg px-3 py-2 text-center font-mono text-xs sm:text-sm text-purple-700 dark:text-purple-300 font-bold overflow-x-auto">
+                AC값 = (서로 다른 차이값의 개수 D) − 5 → 0 ~ 10
+              </div>
+            </div>
+
+            {/* Step 3: examples */}
+            <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base mt-4 mb-2">
+              ③ 실제 조합으로 계산해 보기
+            </h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {/* AC = 0 */}
+              <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white">AC = 0</span>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    가장 규칙적인 배열
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <span
+                      key={n}
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-bold text-sm"
+                    >
+                      {n}
+                    </span>
+                  ))}
+                </div>
+                <div className="font-mono text-[11px] sm:text-xs leading-relaxed text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/60 rounded-lg p-2.5 mb-2 overflow-x-auto">
+                  <div>2−1=1, 3−1=2, 4−1=3, 5−1=4, 6−1=5</div>
+                  <div>3−2=1, 4−2=2, 5−2=3, 6−2=4</div>
+                  <div>4−3=1, 5−3=2, 6−3=3</div>
+                  <div>5−4=1, 6−4=2</div>
+                  <div>6−5=1</div>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  15개 차이값을 모두 모아도 <strong>1, 2, 3, 4, 5</strong> 다섯 종류뿐입니다(서로 다른 값 D = 5).
+                </p>
+                <div className="mt-2 rounded-lg bg-purple-50 dark:bg-purple-950/30 px-3 py-2 text-center font-mono text-sm font-bold text-purple-700 dark:text-purple-300">
+                  5 − 5 = 0
+                </div>
+              </div>
+
+              {/* AC = 10 */}
+              <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white">AC = 10</span>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300">
+                    가장 고르게 퍼진 배열
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {[1, 3, 7, 12, 20, 35].map((n) => (
+                    <span
+                      key={n}
+                      className="inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-full bg-purple-100 dark:bg-purple-950/50 text-purple-800 dark:text-purple-200 font-bold text-sm"
+                    >
+                      {n}
+                    </span>
+                  ))}
+                </div>
+                <div className="font-mono text-[11px] sm:text-xs leading-relaxed text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/60 rounded-lg p-2.5 mb-2 overflow-x-auto">
+                  <div>3−1=2, 7−1=6, 12−1=11, 20−1=19, 35−1=34</div>
+                  <div>7−3=4, 12−3=9, 20−3=17, 35−3=32</div>
+                  <div>12−7=5, 20−7=13, 35−7=28</div>
+                  <div>20−12=8, 35−12=23</div>
+                  <div>35−20=15</div>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  차이값 <strong>2, 6, 11, 19, 34, 4, 9, 17, 32, 5, 13, 28, 8, 23, 15</strong> 15개가 모두 서로 다릅니다(서로 다른 값 D = 15).
+                </p>
+                <div className="mt-2 rounded-lg bg-purple-50 dark:bg-purple-950/30 px-3 py-2 text-center font-mono text-sm font-bold text-purple-700 dark:text-purple-300">
+                  15 − 5 = 10
+                </div>
+              </div>
+            </div>
+
+            {/* Note */}
+            <div className="mt-3 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/30 p-3 text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+              <strong>꼭 기억하세요:</strong> 전체 8,145,060개 조합 중 AC 7~10 구간은 정확히 <strong>85.24%</strong>(6,943,080개 조합)입니다.
+              다만 AC값은 번호들이 얼마나 고르게 퍼져 있는지 보여주는 <strong>구조적 산개 지표</strong>일 뿐이며, AC값이 높다고 특정 조합의 당첨 확률이 높아지거나 당첨이 보장되는 것은 아닙니다.
+              어떤 조합이든 1등 당첨 확률은 1/8,145,060으로 같습니다.
+            </div>
+          </div>
+
           <div className="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Calculator, DollarSign, HelpCircle, FileCheck, Info, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import AdBanner from '../components/AdBanner';
 import SeoHead from '../components/SeoHead';
+import { TAX_FAQ } from '../lib/faqData';
 
 export default function TaxCalculator() {
   const [prizeInput, setPrizeInput] = useState<string>('2000000000'); // default 2 billion KRW
@@ -381,6 +382,25 @@ export default function TaxCalculator() {
             <li><strong>직계존속 (부모님):</strong> 10년간 5천만 원까지 면제</li>
             <li><strong>기타 친족 (형제, 자매, 며느리, 사위 등):</strong> 10년간 1천만 원까지 면제</li>
           </ul>
+        </div>
+      </section>
+
+      {/* Tax FAQ Section */}
+      <section className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-4 sm:p-8 mb-8 overflow-hidden">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+          <HelpCircle className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+          로또 당첨금 세금 자주 묻는 질문 (FAQ)
+        </h2>
+        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">
+          당첨금 세율과 비과세 기준, 증여세에 대해 가장 많이 받는 질문을 정리했습니다.
+        </p>
+        <div className="space-y-3">
+          {TAX_FAQ.map((item, idx) => (
+            <div key={idx} className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+              <h3 className="text-sm sm:text-base font-bold text-gray-800 dark:text-gray-200 mb-1.5">Q. {item.question}</h3>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">A. {item.answer}</p>
+            </div>
+          ))}
         </div>
       </section>
 

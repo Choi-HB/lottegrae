@@ -5,7 +5,7 @@ import {
   OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
-  ROUTE_SEO,
+  getRouteSeo,
   SITE_LOCALE,
   SITE_NAME,
   canonicalUrl,
@@ -28,7 +28,7 @@ function setMetaTag(selector: string, attrName: 'name' | 'property', attrValue: 
 
 export default function SeoHead({ path }: SeoHeadProps) {
   useEffect(() => {
-    const meta = ROUTE_SEO[path] || ROUTE_SEO['/'];
+    const meta = getRouteSeo(path);
     const canonical = canonicalUrl(meta.path);
 
     document.documentElement.lang = 'ko';

@@ -35,6 +35,7 @@ export default function App() {
             <Route path="/tax-calculator" element={<TaxCalculator />} />
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/columns" element={<Columns />} />
+            <Route path="/columns/:slug" element={<Columns />} />
             <Route path="/guide" element={<Guide />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/responsible-gaming" element={<ResponsibleGaming />} />

@@ -64,7 +64,7 @@ export default function ResponsibleGaming() {
             2. 내가 산 복권 한 장의 가치: 복권기금의 사회공헌
           </h2>
           <p className="mb-4">
-            로또 복권 1,000원 1게임을 구매하면, 그중 <strong>약 420원(42%)이 정부의 '복권기금'으로 자동 적립</strong>됩니다. 
+            로또 복권 1,000원 1게임을 구매하면, 그중 <strong>436원(43.6%)이 정부의 '복권기금'으로 자동 적립</strong>됩니다. 
             매년 조성되는 수조 원의 복권기금은 소외된 이웃을 돌보고 우리 사회의 안전망을 튼튼히 하는 공익 사업에 전액 사용됩니다.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">

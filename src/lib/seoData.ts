@@ -1,3 +1,5 @@
+import { COLUMNS } from '../data/columnsData';
+
 export interface RouteSeoMeta {
   path: string;
   title: string;
@@ -69,14 +71,14 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/columns': {
     path: '/columns',
-    title: '로또 데이터 백과 & 심층 칼럼 | 로또그래',
+    title: '로또 데이터 백과 & 심층 칼럼 15편 | 로또그래',
     description:
-      '비너스 추첨기 원리, AC값 수학, 1등 수령·세무 로드맵, 세계 주요 복권 비교, 번호 선택 게임이론까지 검증된 로또 데이터 심층 칼럼을 제공합니다.',
-    ogTitle: '로또 데이터 백과 & 심층 칼럼 | 로또그래',
+      '비너스 추첨기 원리, AC값 수학, 연금복권 720+ 비교, 인터넷 구매, 세금·증여, 1등 수령, 도박사의 오류, 판매금 배분, 예측 사기 예방까지 로또 6/45 심층 칼럼 15편을 개별 URL로 제공합니다.',
+    ogTitle: '로또 데이터 백과 & 심층 칼럼 15편 | 로또그래',
     ogDescription:
-      '로또 추첨 공정성, 조합론적 AC값 분석, 당첨 후 자산관리 로드맵 등 깊이 있는 데이터 아카이브.',
+      '로또 추첨 공정성, 조합론적 AC값 분석, 세무·수령 로드맵, 연금복권 비교, 소비자 보호까지 깊이 있는 데이터 아카이브 15편.',
     keywords:
-      '로또 칼럼, 로또 비너스 추첨기, 로또 AC값, 로또 조합론, 로또 세무, 로또 증여세, 로또 1등 수령, 파워볼 비교, 유로밀리언',
+      '로또 칼럼, 로또 비너스 추첨기, 로또 AC값, 로또 조합론, 로또 세무, 로또 증여세, 로또 1등 수령, 연금복권 720+, 로또 인터넷 구매, 로또 판매금 배분',
   },
   '/guide': {
     path: '/guide',
@@ -150,6 +152,29 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     noindex: true,
   },
 };
+
+for (const article of COLUMNS) {
+  const path = `/columns/${article.slug}`;
+  ROUTE_SEO[path] = {
+    path,
+    title: article.seoTitle,
+    description: article.seoDescription,
+    ogTitle: article.seoTitle,
+    ogDescription: article.seoDescription,
+    keywords: [...article.keywords, '로또그래', '로또 6/45'].join(', '),
+  };
+}
+
+/** 슬래시 유무를 정규화해 SEO 메타를 조회합니다. */
+export function normalizeRoutePath(path: string): string {
+  const clean = path.replace(/^\/+|\/+$/g, '');
+  return clean ? `/${clean}` : '/';
+}
+
+export function getRouteSeo(path: string): RouteSeoMeta {
+  const normalized = normalizeRoutePath(path);
+  return ROUTE_SEO[normalized] || ROUTE_SEO['/'];
+}
 
 /** 사이트맵에 노출되는 인덱싱 대상 경로 (noindex 제외) */
 export const SITEMAP_ROUTES: string[] = Object.values(ROUTE_SEO)

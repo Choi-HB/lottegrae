@@ -615,7 +615,7 @@ export default function Home() {
             <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-teal-500 transition-colors" />
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            1회 10만 원 구매 한도 준수, 복권기금 42% 사회공헌 안내, 과몰입 자가진단 체크리스트 및 무료 상담(1336)
+            1회 10만 원 구매 한도 준수, 복권기금 43.6% 사회공헌 안내, 과몰입 자가진단 체크리스트 및 무료 상담(1336)
           </p>
         </Link>
       </div>

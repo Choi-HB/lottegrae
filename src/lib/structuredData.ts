@@ -1,5 +1,5 @@
 import {
-  ROUTE_SEO,
+  getRouteSeo,
   SITE_URL,
   SITE_NAME,
   SITE_LANGUAGE,
@@ -9,6 +9,7 @@ import {
   canonicalUrl,
 } from './seoData';
 import { HOME_FAQ, TAX_FAQ, GUIDE_FAQ, ALL_FAQ, type FaqItem } from './faqData';
+import { COLUMNS, getColumnBySlug, columnPath } from '../data/columnsData';
 
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -31,38 +32,12 @@ export const BREADCRUMB_LABELS: Record<string, string> = {
   '/my-numbers': '내 번호 보관함',
 };
 
-const COLUMN_ARTICLES = [
-  {
-    headline: '로또 추첨기 "비너스(Venus)"의 물리적 원리와 공정성 검증 절차',
-    description:
-      '프랑스 림베르(Ryo-Catteau)사의 공기 혼합식 추첨기가 무작위 추첨을 보장하는 방식과 생방송 전 3단계 사전 검수 절차를 설명합니다.',
-    dateModified: '2026-12-01',
-  },
-  {
-    headline: '로또 조합론의 핵심 지표 "AC값(산술적 복잡도)" 완벽 해부',
-    description:
-      '숫자 간 간격의 다양성을 측정하는 AC값 공식과 전체 8,145,060개 조합에서의 정확한 분포를 정리했습니다.',
-    dateModified: '2026-12-03',
-  },
-  {
-    headline: '인기 패턴을 피해야 하는 진짜 이유: 1등 동시 당첨자와 기대 당첨금',
-    description:
-      '1등 확률은 1/8,145,060으로 같지만 동시 당첨자 수에 따라 실수령액이 달라지는 게임 이론적 원리를 분석합니다.',
-    dateModified: '2026-12-04',
-  },
-  {
-    headline: '로또 1등 당첨 후 수령부터 세무·증여·자산 배분까지 실전 로드맵',
-    description:
-      '당첨 확인 직후 복권 보관법, NH농협은행 본점 수령 절차, 분리과세와 가족 증여 비과세 한도를 단계별로 정리했습니다.',
-    dateModified: '2026-12-05',
-  },
-  {
-    headline: '세계 주요 복권 비교: 한국 로또 6/45 vs 미국 파워볼 vs 유로밀리언',
-    description:
-      '1등 확률, 티켓 가격, 이월 규정, 세율과 수령 방식(연금 vs 일시불)을 수치로 비교합니다.',
-    dateModified: '2026-12-06',
-  },
-];
+const COLUMN_ARTICLES = COLUMNS.map((article) => ({
+  headline: article.title,
+  description: article.summary,
+  dateModified: article.updatedAt,
+  path: columnPath(article.slug),
+}));
 
 export function buildFaqPageNode(items: FaqItem[], url: string): Record<string, unknown> {
   return {
@@ -102,8 +77,10 @@ export function faqItemsForRoute(path: string): FaqItem[] {
  * 프리렌더 HTML 및 클라이언트(SeoHead)에서 route-jsonld 스크립트로 삽입됩니다.
  */
 export function buildRouteJsonLd(path: string): Record<string, unknown>[] {
-  const meta = ROUTE_SEO[path] || ROUTE_SEO['/'];
+  const meta = getRouteSeo(path);
   const url = canonicalUrl(meta.path);
+  const columnSlug = meta.path.startsWith('/columns/') ? meta.path.split('/')[2] : '';
+  const columnArticle = columnSlug ? getColumnBySlug(columnSlug) : undefined;
   const graph: Record<string, unknown>[] = [];
 
   const webPage: Record<string, unknown> = {
@@ -138,23 +115,39 @@ export function buildRouteJsonLd(path: string): Record<string, unknown>[] {
   graph.push(webPage);
 
   if (meta.path !== '/') {
+    const breadcrumbItems: Record<string, unknown>[] = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: '홈',
+        item: `${SITE_URL}/`,
+      },
+    ];
+    if (columnArticle) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: '심층 칼럼',
+        item: canonicalUrl('/columns'),
+      });
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: columnArticle.title,
+        item: url,
+      });
+    } else {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: BREADCRUMB_LABELS[meta.path] || SITE_NAME,
+        item: url,
+      });
+    }
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: '홈',
-          item: `${SITE_URL}/`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: BREADCRUMB_LABELS[meta.path] || SITE_NAME,
-          item: url,
-        },
-      ],
+      itemListElement: breadcrumbItems,
     });
   }
 
@@ -172,17 +165,42 @@ export function buildRouteJsonLd(path: string): Record<string, unknown>[] {
       itemListElement: COLUMN_ARTICLES.map((article, index) => ({
         '@type': 'ListItem',
         position: index + 1,
+        url: canonicalUrl(article.path),
         item: {
           '@type': 'Article',
+          '@id': `${canonicalUrl(article.path)}#article`,
           headline: article.headline,
           description: article.description,
           dateModified: article.dateModified,
           inLanguage: SITE_LANGUAGE,
           author: { '@id': ORGANIZATION_ID },
           publisher: { '@id': ORGANIZATION_ID },
-          mainEntityOfPage: url,
+          mainEntityOfPage: canonicalUrl(article.path),
         },
       })),
+    });
+  }
+
+  if (columnArticle) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      url,
+      headline: columnArticle.title,
+      name: columnArticle.title,
+      description: columnArticle.seoDescription,
+      abstract: columnArticle.summary,
+      inLanguage: SITE_LANGUAGE,
+      datePublished: columnArticle.updatedAt,
+      dateModified: columnArticle.updatedAt,
+      author: { '@id': ORGANIZATION_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      image: [DEFAULT_OG_IMAGE],
+      articleSection: columnArticle.category,
+      keywords: columnArticle.keywords.join(', '),
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': WEBAPP_ID },
     });
   }
 

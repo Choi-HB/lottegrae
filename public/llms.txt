@@ -15,12 +15,30 @@
 - [로또 6/45 번호 생성 & 조합 분석기](https://lottograe.pages.dev/) — 고정수(최대 5개)·제외수(최대 39개) 지정, 홀짝 균형(2:4~4:2)·합계 구간(100~170)·연속 번호 패턴 필터로 1~10게임 생성. 생성 결과의 총합·홀짝·고저·AC값·연속쌍 실시간 분석 및 내 번호 6개 균형 진단기 제공.
 - [로또 당첨금 계산기 (실수령액·공동구매)](https://lottograe.pages.dev/tax-calculator/) — 소득세·지방소득세 원천징수 후 실수령액 계산, 공동구매 인원별 1인당 세후 수령액 계산, 주요 당첨금 구간별 세금 일람표.
 - [로또 6/45 확률·AC값·통계 심층 분석](https://lottograe.pages.dev/statistics/) — 1/8,145,060 조합 공식, 등위별 확률표, 전체 8,145,060개 조합의 홀짝·합계·AC값 분포 차트, AC값 계산 예시(15쌍·0~10점 원리, AC 0과 AC 10 비교), 1게임 기대값(EV) 시뮬레이터, 도박사의 오류 팩트체크.
-- [로또 데이터 백과 & 심층 칼럼](https://lottograe.pages.dev/columns/) — 비너스(Venus) 추첨기 원리와 공정성 검증, AC값 조합 수학, 인기 패턴과 동시 당첨자 게임이론, 1등 당첨 후 세무·증여 로드맵, 한국·미국·유럽 복권 비교.
+- [로또 데이터 백과 & 심층 칼럼 15편](https://lottograe.pages.dev/columns/) — 비너스(Venus) 추첨기 원리, AC값 조합 수학, 인기 패턴과 동시 당첨자 게임이론, 1등 세무·증여 로드맵, 연금복권 720+ 비교, 동행복권 인터넷 구매, 도박사의 오류, 판매금 배분, AI 예측 사기 예방, QR·훼손 복권 기준 등 15편의 심층 칼럼을 개별 URL로 제공합니다.
 - [로또 6/45 구매·수령 완벽 가이드](https://lottograe.pages.dev/guide/) — 판매 시간·마감 시각, 자동·수동·반자동 구매 방법, 등위별 당첨 조건과 배분 비율, NH농협은행 수령 장소·준비물, 복권 훼손 시 판독 기준.
 - [로또 6/45 자주 묻는 질문 (FAQ 23선)](https://lottograe.pages.dev/faq/) — 당첨·확률(7문항), 구매·판매시간(5문항), 당첨금·세금(5문항), 수령·절차(3문항), 서비스·건전이용(3문항).
 - [건전 복권 문화 & 과몰입 예방](https://lottograe.pages.dev/responsible-gaming/) — 건전한 복권 구매 5대 수칙, 복권기금 사회공헌, 과몰입 자가진단 체크리스트, 도박문제 전문 상담 1336.
 - [로또그래 소개](https://lottograe.pages.dev/about/) — 운영 철학, 무료 제공 서비스, 문의처.
 - [서비스 이용약관](https://lottograe.pages.dev/terms/) · [개인정보처리방침](https://lottograe.pages.dev/privacy/)
+
+## 심층 칼럼 15편 (개별 URL)
+
+- [로또 추첨기 "비너스(Venus)"의 물리적 원리와 공정성 검증 절차](https://lottograe.pages.dev/columns/venus-draw-machine/) — 공기 혼합식 추첨기의 에어믹스 원리, 45개 공 규격 검사, 예비 세트 봉인, 판매 마감 후 35분의 데이터 봉인 절차.
+- [로또 조합론의 핵심 지표 "AC값(산술적 복잡도)" 완벽 해부](https://lottograe.pages.dev/columns/ac-value-math/) — AC값 공식, [1,3,7,12,20,35] AC 10 예시, 전체 8,145,060개 조합 중 AC 7~10이 85.24%(6,943,080개)인 분포.
+- [인기 패턴을 피해야 하는 진짜 이유: 1등 동시 당첨자와 기대 당첨금](https://lottograe.pages.dev/columns/popular-pattern-split/) — 생일 번호 1~31 집중, OMR 도형 패턴, 직전 회차 재구매가 동시 당첨자 수와 실수령액에 미치는 영향.
+- [로또 1등 당첨 후 수령부터 세무·증여·자산 배분까지 실전 로드맵](https://lottograe.pages.dev/columns/post-win-tax-gift-roadmap/) — 복권 보관법, NH농협은행 본점 수령 절차, 분리과세, 가족 증여 한도, 자산 배분 체크리스트.
+- [세계 주요 복권 비교: 한국 로또 6/45 vs 미국 파워볼 vs 유로밀리언](https://lottograe.pages.dev/columns/korea-us-europe-lottery/) — 1등 확률, 티켓 가격, 이월 규정, 세율, 연금·일시불 수령 방식 비교.
+- [연금복권 720+ vs 로또 6/45 완벽 비교: 확률·세율·실수령액·현금흐름](https://lottograe.pages.dev/columns/pension-lottery-720-vs-lotto/) — 1/5,000,000 확률, 월 700만 원×20년, 22% 원천징수와 월 546만 원 실수령, 현재가치 비교.
+- [동행복권 공식 인터넷 구매 방법: 회원가입·예치금·5,000원 한도 총정리](https://lottograe.pages.dev/columns/dhlottery-online-purchase/) — 공식 사이트 회원가입, 케이뱅크 간편충전·가상계좌 예치금, 회차당 5,000원 한도, 판매 시간과 수령 절차.
+- [로또 당첨금 세금·공동구매 증여세 실전 계산 사례](https://lottograe.pages.dev/columns/lotto-tax-group-buy-examples/) — 200만 원 이하 비과세, 3억 원 초과분 33% 계산, 공동구매 대표 수령 시 증여세 쟁점과 대처법.
+- [NH농협은행 본점 1등 당첨금 수령 절차·준비물·지급 기한 총정리](https://lottograe.pages.dev/columns/nonghyup-headquarters-claim/) — 서울 중구 통일로 120 본점 방문, 준비물, 당일 입금 절차, 지급 기한 1년, 복권 보관법.
+- ["지난주 나온 번호는 안 나온다?" 도박사의 오류와 독립시행 확률의 진실](https://lottograe.pages.dev/columns/gamblers-fallacy-independence/) — 독립시행, 미출현 번호 확률 계산, 핫넘버·콜드넘버가 통하지 않는 이유.
+- [번호 총합 100~170, 홀짝·고저 균형이 전체 조합의 약 75~81%를 차지하는 이유](https://lottograe.pages.dev/columns/sum-odd-high-low-balance/) — 조합론적 분포, 총합 100~170 75.50%, 홀짝·고저 2:4~4:2 81.32%의 의미.
+- [로또 6/45 최대 2회 이월 제한의 역사와 사행성 완화 배경](https://lottograe.pages.dev/columns/carryover-limit-history/) — 2003년 5회→2회 축소, 복권 및 복권기금법 시행령 제6조, 2회 이월 후 처리 방식.
+- [로또 판매금 1,000원 배분 구조: 당첨금 50%, 복권기금 43.6%, 판매점·운영 수수료](https://lottograe.pages.dev/columns/lotto-revenue-distribution/) — 1,000원 배분표, 등위별 당첨금 배분, 복권기금 사용처, 기대값.
+- [유료 "AI 로또 예측번호"와 당첨 보장 문자 스캠 구별법·피해 예방](https://lottograe.pages.dev/columns/lotto-ai-prediction-scam/) — 한국소비자원 피해 사례 1,917건, 금융감독원 경고, 스캠 신호 7가지와 신고·대처 방법.
+- [로또 용지 QR·바코드 원리와 훼손·오염·분실 복권 인정 기준](https://lottograe.pages.dev/columns/qr-barcode-damaged-ticket/) — QR·바코드·일련번호 역할, 원형 1/2 이상·컴퓨터 판독 기준, 분실·훼손 대처와 보관법.
 
 ## 핵심 사실 (검증된 수치)
 
@@ -67,7 +85,7 @@
 - 2·3등 수령: 전국 NH농협은행 금융 지점(지역농축협 제외) / 4·5등: 전국 복권 판매점 및 NH농협은행 지점
 - 지급 기한: 지급 개시일로부터 1년 이내 (미수령 시 복권기금 귀속)
 - 복권 보관: 뒷면에 본인 이름·연락처 기재, 열 코팅 금지, 원형 1/2 이상 및 바코드·일련번호 1/2 이상 판독 가능해야 지급
-- 복권기금: 판매액 1,000원당 약 420원(42%)이 복권기금으로 적립되어 주거·복지, 장학, 문화 사업 등에 사용
+- 복권기금: 판매액 1,000원당 436원(43.6%)이 복권기금으로 적립되고, 판매점 수수료 54원(5.4%), 사업운영비 10원(1.0%), 당첨금 500원(50%)으로 배분됩니다(동행복권 공식 기준). 복권기금은 주거·복지, 장학, 문화 사업 등 공익 사업에 사용
 
 ## 자주 묻는 질문 핵심 답변
 

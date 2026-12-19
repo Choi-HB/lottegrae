@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import type { Plugin } from 'vite';
 import {
-  ROUTE_SEO,
+  getRouteSeo,
   SITE_NAME,
   DEFAULT_KEYWORDS,
   DEFAULT_OG_IMAGE,
@@ -14,6 +14,7 @@ import {
 } from './src/lib/seoData';
 import { HOME_FAQ, TAX_FAQ, GUIDE_FAQ, FAQ_CATEGORIES, ALL_FAQ, type FaqItem } from './src/lib/faqData';
 import { buildRouteJsonLdDocument } from './src/lib/structuredData';
+import { COLUMNS, columnPath, type ColumnArticle } from './src/data/columnsData';
 
 interface StaticRouteSpec {
   route: string;
@@ -77,6 +78,87 @@ const FOOTER_HTML = `
 const MAIN_OPEN = `<main style="max-width:56rem;margin:0 auto;padding:2rem 1rem;line-height:1.7;color:#1f2937;">`;
 const MAIN_CLOSE = `</main>`;
 
+function renderArticleSectionsHtml(article: ColumnArticle): string {
+  return article.sections
+    .map(
+      (section) => `
+        <section>
+          <h2>${escapeHtml(section.heading)}</h2>
+          ${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n          ')}
+          ${
+            section.bullets && section.bullets.length > 0
+              ? `<ul>${section.bullets.map((bullet) => `<li>${escapeHtml(bullet)}</li>`).join('')}</ul>`
+              : ''
+          }
+        </section>`
+    )
+    .join('');
+}
+
+function renderColumnArticleBody(article: ColumnArticle): string {
+  const sameCategory = COLUMNS.filter((item) => item.slug !== article.slug && item.category === article.category);
+  const otherArticles = COLUMNS.filter((item) => item.slug !== article.slug && item.category !== article.category);
+  const related = [...sameCategory, ...otherArticles].slice(0, 3);
+
+  return `
+${MAIN_OPEN}
+        <nav aria-label="breadcrumb" style="font-size:0.85rem;color:#6b7280;margin-bottom:1rem;">
+          <a href="/">홈</a> &gt; <a href="/columns/">심층 칼럼</a> &gt; <span>${escapeHtml(article.category)}</span>
+        </nav>
+        <article>
+          <p style="font-size:0.85rem;color:#166534;font-weight:700;margin:0 0 0.5rem;">${escapeHtml(article.category)} · ${escapeHtml(article.readTime)} · 최종 검수 ${escapeHtml(article.updatedAt)}</p>
+          <h1 style="font-size:2rem;line-height:1.3;margin:0 0 0.75rem;">${escapeHtml(article.title)}</h1>
+          <p style="font-size:1.05rem;color:#4b5563;margin:0 0 1.5rem;">${escapeHtml(article.subtitle)}</p>
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.75rem;padding:1rem 1.25rem;margin-bottom:1.5rem;">
+            <strong style="display:block;margin-bottom:0.35rem;">핵심 요약</strong>
+            <p style="margin:0;">${escapeHtml(article.summary)}</p>
+          </div>
+          ${renderArticleSectionsHtml(article)}
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:0.75rem;padding:1rem 1.25rem;margin-top:1.5rem;">
+            <strong>로또그래 핵심 인사이트:</strong> ${escapeHtml(article.takeaway)}
+          </div>
+          <p style="font-size:0.85rem;color:#6b7280;margin-top:1rem;">* 이 칼럼은 참고용 정보이며 당첨을 보장하지 않습니다. 모든 조합의 1등 확률은 1/8,145,060으로 동일합니다.</p>
+        </article>
+        <section style="margin-top:2rem;">
+          <h2>함께 읽으면 좋은 칼럼</h2>
+          <ul>
+            ${related.map((item) => `<li><a href="${columnPath(item.slug)}/">${escapeHtml(item.title)}</a> — ${escapeHtml(item.subtitle)}</li>`).join('\n            ')}
+          </ul>
+        </section>
+        <section style="margin-top:1.5rem;">
+          <h2>로또그래 무료 도구</h2>
+          <ul>
+            <li><a href="/">로또 6/45 번호 생성 &amp; 조합 분석기</a></li>
+            <li><a href="/tax-calculator/">로또 당첨금 계산기 (실수령액·공동구매)</a></li>
+            <li><a href="/statistics/">확률·AC값·통계 심층 분석</a></li>
+            <li><a href="/columns/">심층 칼럼 15편 전체 보기</a></li>
+          </ul>
+        </section>
+${MAIN_CLOSE}`;
+}
+
+function renderColumnsArchiveBody(): string {
+  return `
+${MAIN_OPEN}
+        <h1>로또그래 데이터 칼럼 아카이브 (${COLUMNS.length}편)</h1>
+        <p>로또 추첨기의 물리적 공정성부터 조합론적 AC값 수학, 게임 이론, 연금복권 720+ 비교, 세무·증여·수령 실무, 소비자 보호까지 검증된 심층 리포트 ${COLUMNS.length}편을 개별 URL로 제공합니다.</p>
+        <section>
+          <h2>전체 칼럼 목록</h2>
+          ${COLUMNS.map(
+            (article, index) => `
+          <article>
+            <h3><a href="${columnPath(article.slug)}/">${index + 1}. ${escapeHtml(article.title)}</a></h3>
+            <p><strong>${escapeHtml(article.category)}</strong> · ${escapeHtml(article.readTime)} · 최종 검수 ${escapeHtml(article.updatedAt)}</p>
+            <p>${escapeHtml(article.subtitle)}</p>
+            <p>${escapeHtml(article.summary)}</p>
+            <p><strong>다루는 내용:</strong> ${article.sections.map((section) => escapeHtml(section.heading)).join(' / ')}</p>
+            <p><a href="${columnPath(article.slug)}/">전체 칼럼 읽기 →</a></p>
+          </article>`
+          ).join('')}
+        </section>
+${MAIN_CLOSE}`;
+}
+
 const STATIC_ROUTES: StaticRouteSpec[] = [
   {
     route: '/',
@@ -102,13 +184,19 @@ ${MAIN_OPEN}
           <ul>
             <li><a href="/tax-calculator/">로또 당첨금 계산기</a> - 200만 원 이하 비과세, 3억 원 이하 22%, 3억 원 초과분 33% 원천징수 및 공동구매 N명 분배액 계산</li>
             <li><a href="/statistics/">확률 및 통계 분석</a> - 1등~5등 수학 공식, 전체 조합의 AC값·합계·홀짝 분포 차트, 1게임 기대값(EV) 시뮬레이터</li>
-            <li><a href="/columns/">로또 데이터 심층 칼럼</a> - 비너스 추첨기 공정성, AC값 수학, 당첨 후 세무·증여 로드맵, 글로벌 복권 비교</li>
+            <li><a href="/columns/">로또 데이터 심층 칼럼 15편</a> - 비너스 추첨기 공정성, AC값 수학, 연금복권 720+ 비교, 세금·증여, 1등 수령, 예측 사기 예방</li>
             <li><a href="/guide/">구매·수령 완벽 가이드</a> - 토요일 오후 8시 마감, 농협 본점 수령 절차, 지급 시효 1년 안내</li>
             <li><a href="/faq/">자주 묻는 질문 (FAQ ${ALL_FAQ.length}선)</a> - 당첨 확률, 세금, 구매·수령 절차, 건전한 이용에 대한 답변</li>
           </ul>
         </section>
         <section>
-          <h2>4. 자주 묻는 질문 (FAQ)</h2>
+          <h2>4. 심층 칼럼 ${COLUMNS.length}편 바로가기</h2>
+          <ul>
+            ${COLUMNS.map((article) => `<li><a href="${columnPath(article.slug)}/">${escapeHtml(article.title)}</a> — ${escapeHtml(article.subtitle)}</li>`).join('\n            ')}
+          </ul>
+        </section>
+        <section>
+          <h2>5. 자주 묻는 질문 (FAQ)</h2>
           ${renderFaqHtml(HOME_FAQ, 'h3')}
         </section>
         <p style="font-size:0.85rem;color:#6b7280;">* 본 서비스는 기획재정부 복권위원회 및 동행복권(주)과 무관한 독립 무료 정보 플랫폼이며, 생성 결과와 통계는 참고 자료로 실제 당첨을 보장하지 않습니다.</p>
@@ -195,31 +283,7 @@ ${MAIN_CLOSE}`,
   },
   {
     route: '/columns',
-    bodyHtml: `
-${MAIN_OPEN}
-        <h1>로또그래 데이터 칼럼 아카이브</h1>
-        <p>로또 추첨기의 물리적 공정성부터 조합론적 AC값 수학, 게임 이론, 1등 당첨 이후 세무·증여 실무 로드맵까지 심층 분석 리포트를 제공합니다.</p>
-        <article>
-          <h2>1. 로또 추첨기 "비너스(Venus)"의 물리적 원리와 공정성 검증 절차</h2>
-          <p>프랑스 아카니스(Akanis, 구 림베르 Ryo-Catteau)사의 에어 믹스 방식 추첨기는 압축 공기 와류로 45개 공을 혼합하며, 생방송 전 방청객과 경찰 입회 하에 공 무게·직경 전수 계측 및 봉인 절차를 거쳐 조작 불가능한 무작위성을 검증받습니다.</p>
-        </article>
-        <article>
-          <h2>2. 로또 조합론의 핵심 지표 "AC값(산술적 복잡도)" 완벽 해부</h2>
-          <p>선택한 6개 번호 쌍(5+4+3+2+1=15쌍)이 만드는 차이값 중 고유한 값의 개수(D)에서 5를 뺀 값이 AC값(0~10)입니다. 예를 들어 1, 2, 3, 4, 5, 6은 차이값이 1~5 다섯 종류뿐이라 5−5=0(AC 0)이고, 1, 3, 7, 12, 20, 35는 15개 차이값 2, 6, 11, 19, 34, 4, 9, 17, 32, 5, 13, 28, 8, 23, 15가 모두 서로 달라 15−5=10(AC 10)입니다. 전체 8,145,060개 조합을 전수 계산하면 정확히 85.24%(6,943,080개)가 AC 7~10 구간에 분포하며, AC값은 당첨을 보장하는 지표가 아닌 구조적 산개 지표입니다.</p>
-        </article>
-        <article>
-          <h2>3. 인기 패턴을 피해야 하는 진짜 이유: 1등 동시 당첨자와 기대 당첨금</h2>
-          <p>1~31번 생일 번호 집중이나 OMR 용지 일렬·대각선 마킹은 수천~수만 명이 동시에 선택하기 때문에 당첨 시 1/N 분할로 인해 실수령액이 크게 줄어듭니다.</p>
-        </article>
-        <article>
-          <h2>4. 로또 1등 당첨 후 수령부터 세무·증여·자산 배분까지 실전 로드맵</h2>
-          <p>당첨 복권은 열 코팅을 피하고 뒷면에 자필 서명한 뒤 평일 은행 영업시간에 NH농협은행 서울 본점을 방문해 신분증과 함께 수령합니다. 원천징수영수증은 자금출처 소명을 위해 반드시 보관해야 합니다.</p>
-        </article>
-        <article>
-          <h2>5. 세계 주요 복권 비교: 한국 로또 6/45 vs 미국 파워볼 vs 유로밀리언</h2>
-          <p>한국 로또 6/45는 1게임 1,000원, 1등 확률 1/8,145,060으로 미국 파워볼(1/292,201,338) 대비 현실적인 확률과 최대 2회 이월 제한으로 건전성을 유지하고 있습니다.</p>
-        </article>
-${MAIN_CLOSE}`,
+    bodyHtml: renderColumnsArchiveBody(),
   },
   {
     route: '/guide',
@@ -316,7 +380,7 @@ ${MAIN_OPEN}
         </section>
         <section>
           <h2>복권기금의 사회공헌</h2>
-          <p>복권 1,000원 판매액 중 약 420원(42%)은 저소득층 주거 복지, 장학 사업, 문화·보훈 지원에 쓰이는 복권기금으로 적립됩니다. 과몰입 상담은 국번 없이 1336에서 365일 24시간 무료로 가능합니다.</p>
+          <p>복권 1,000원 판매액 중 436원(43.6%)은 저소득층 주거 복지, 장학 사업, 문화·보훈 지원에 쓰이는 복권기금으로 적립됩니다. 과몰입 상담은 국번 없이 1336에서 365일 24시간 무료로 가능합니다.</p>
         </section>
         <section>
           <h2>과몰입 자가진단 체크리스트</h2>
@@ -405,6 +469,11 @@ ${MAIN_CLOSE}`,
   },
 ];
 
+const COLUMN_ROUTES: StaticRouteSpec[] = COLUMNS.map((article) => ({
+  route: columnPath(article.slug),
+  bodyHtml: renderColumnArticleBody(article),
+}));
+
 function upsertHeadTag(html: string, pattern: RegExp, tag: string): string {
   if (pattern.test(html)) {
     return html.replace(pattern, () => tag);
@@ -413,9 +482,7 @@ function upsertHeadTag(html: string, pattern: RegExp, tag: string): string {
 }
 
 function applyRouteMeta(templateHtml: string, spec: StaticRouteSpec): string {
-  const meta = ROUTE_SEO[spec.route];
-  if (!meta) return templateHtml;
-
+  const meta = getRouteSeo(spec.route);
   const url = canonicalUrl(spec.route);
   const robotsContent = spec.noindex || meta.noindex ? 'noindex, nofollow' : 'index, follow';
   const descriptionTag = `<meta name="description" content="${escapeHtml(meta.description)}" />`;
@@ -491,7 +558,7 @@ export function seoPrerenderPlugin(): Plugin {
 
       const templateHtml = fs.readFileSync(indexPath, 'utf-8');
 
-      for (const spec of STATIC_ROUTES) {
+      for (const spec of [...STATIC_ROUTES, ...COLUMN_ROUTES]) {
         const rendered = applyRouteMeta(templateHtml, spec);
         if (spec.route === '/') {
           fs.writeFileSync(indexPath, rendered, 'utf-8');

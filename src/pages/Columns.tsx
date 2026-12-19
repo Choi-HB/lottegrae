@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { BookOpenCheck, Clock, Tag, ChevronRight, Sparkles, Scale, Landmark, Globe2, Brain } from 'lucide-react';
 import AdBanner from '../components/AdBanner';
 import SeoHead from '../components/SeoHead';
@@ -217,6 +217,13 @@ const ARTICLES: Article[] = [
 export default function Columns() {
   const [selectedCategory, setSelectedCategory] = useState<string>('전체');
   const [activeArticleId, setActiveArticleId] = useState<string>(ARTICLES[0].id);
+  const articleRef = useRef<HTMLElement | null>(null);
+
+  const scrollToArticle = () => {
+    setTimeout(() => {
+      articleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 30);
+  };
 
   const categories = ['전체', ...Array.from(new Set(ARTICLES.map((a) => a.category)))];
   const filteredArticles =
@@ -287,7 +294,12 @@ export default function Columns() {
             return (
               <button
                 key={article.id}
-                onClick={() => setActiveArticleId(article.id)}
+                onClick={() => {
+                  setActiveArticleId(article.id);
+                  if (window.innerWidth < 1024) {
+                    scrollToArticle();
+                  }
+                }}
                 className={`w-full text-left p-4 rounded-2xl border transition-all ${
                   isActive
                     ? 'bg-green-50/70 dark:bg-green-950/30 border-green-600 dark:border-green-500 shadow-sm'
@@ -317,7 +329,7 @@ export default function Columns() {
         </aside>
 
         {/* Right: Active Article Full Content */}
-        <article className="lg:col-span-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-5 sm:p-8">
+        <article ref={articleRef} className="lg:col-span-8 scroll-mt-20 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-green-50 dark:bg-green-950/50 text-green-700 dark:text-green-300 font-semibold">
               {renderIcon(activeArticle.icon)}
@@ -378,7 +390,7 @@ export default function Columns() {
                   onClick={() => {
                     setSelectedCategory('전체');
                     setActiveArticleId(article.id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollToArticle();
                   }}
                   className="text-left font-bold text-gray-900 dark:text-white hover:text-green-700 dark:hover:text-green-400 transition-colors text-base"
                 >
